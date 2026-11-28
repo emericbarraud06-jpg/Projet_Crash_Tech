@@ -1,4 +1,5 @@
 pNoeud charger_avl_csv(const char *chemin_fichier) {
+    
     FILE *fichier = fopen(chemin_fichier, "r");
     if (fichier == NULL) {
         perror("Erreur fatale lors de l'ouverture du fichier CSV");
@@ -32,7 +33,7 @@ pNoeud charger_avl_csv(const char *chemin_fichier) {
         int annee_accident = atoi(colonnes[0]);
         int annee_naissance = atoi(colonnes[7]);
 
-        unsigned char age = AGE;
+        int age = AGE;
         if (colonnes[7][0] != '\0' && annee_naissance > 1880 && annee_naissance <= annee_accident) {
             int diff = annee_accident - annee_naissance;
             age = (diff < 255) ? (unsigned char)diff : AGE;
