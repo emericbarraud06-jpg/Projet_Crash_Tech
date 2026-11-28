@@ -99,7 +99,7 @@ pNoeud equilibreAVL(pNoeud n){
   return n;
 }
 
-Victime *creer_victime(int type_usager,int genre, int age,int gravite) {
+Victime *creer_victime(int type_usager,int genre, int age,int gravite) { //definition de la chaine victime
     Victime *v = malloc(sizeof(Victime));
     if (v == NULL) {
         exit(1);
@@ -112,7 +112,7 @@ Victime *creer_victime(int type_usager,int genre, int age,int gravite) {
     return v;
 }
 
-pNoeud creer_noeud_accident(unsigned long long cle) {
+pNoeud creer_noeud_accident(unsigned long long cle) { //definition de l'AVL noeud
     pNoeud noeud = malloc(sizeof(NoeudAccident));
     if (noeud == NULL) {
         exit(1);
@@ -194,6 +194,7 @@ pNoeud ajouter_donnee_accident(pNoeud racine, unsigned long long cle, int *vehic
     return racine;
 }
 
+
 pNoeud rechercher_accident(pNoeud n, unsigned long long cle) {
     while (n != NULL && n->cle != cle) {
         if (cle < n->cle) {
@@ -207,10 +208,7 @@ pNoeud rechercher_accident(pNoeud n, unsigned long long cle) {
 
 
 
-
-
-
-void liberer_victimes(Victime *tete) {
+void liberer_victimes(Victime *tete) { //si fin de programme, on libere la memoire de la chaine victime
     while (tete != NULL) {
         Victime *suivant = tete->suivant;
         free(tete);
@@ -218,7 +216,7 @@ void liberer_victimes(Victime *tete) {
     }
 }
 
-void liberer_vehicules(Vehicule *tete) {
+void liberer_vehicules(Vehicule *tete) { //liberation chaine vehicule
     while (tete != NULL) {
         Vehicule *suivant = tete->suivant;
         liberer_victimes(tete->victimes);
@@ -227,7 +225,7 @@ void liberer_vehicules(Vehicule *tete) {
     }
 }
 
-void liberer_avl(pNoeud racine) {
+void liberer_avl(pNoeud racine) { //liberation avl
     if (racine == NULL) {
         return;
     }
@@ -237,29 +235,35 @@ void liberer_avl(pNoeud racine) {
     free(racine);
 }
 
-int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) {
+int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) { //pour delimitter chaque colonne et donc accidents
     int nb = 0;
-    char *debut = ligne;
-    ligne[strcspn(ligne, "\r\n")] = '\0';
+    colonnes[nb++] = ligne;
 
-    while (nb < max_colonnes) {
-        colonnes[nb++] = debut;
-        char *sep = strchr(debut, ';');
-        if (sep == NULL) {
+    for (int i = 0; ligne[i] != '\0'; i++) {
+        if (ligne[i] == '\n' || ligne[i] == '\r') {
+            ligne[i] = '\0';
             break;
         }
-        *sep = '\0';
-        debut = sep + 1;
+        if (ligne[i] == ';' && nb < max_colonnes) {
+            ligne[i] = '\0';
+            colonnes[nb++] = &ligne[i + 1];
+        }
     }
     return nb;
 }
 
-unsigned long long construire_cle(const char *annee_str, const char *collision_id_str) {
-    char tampon[32];
-    unsigned long long annee = strtoull(annee_str, NULL, 10);
-    unsigned long long id = strtoull(collision_id_str, NULL, 10);
-    snprintf(tampon, sizeof(tampon), "%llu%08llu", annee, id);
-    return strtoull(tampon, NULL, 10);
+unsigned long long texte_vers_entier(const char *str) { //pour passer les letres du vehicule id en chiffre pour la clé apres
+    unsigned long long resultat = 0;
+    for (int i = 0; str[i] >= '0' && str[i] <= '9'; i++) {
+        resultat = resultat * 10 + (str[i] - '0');          //soustraire '0' donne directement la valeur du caractere en chiffre
+    }
+    return resultat;
+}
+
+unsigned long long construire_cle(const char *annee_str, const char *collision_id_str) { //on crée la clé unique
+    unsigned long long annee = texte_vers_entier(annee_str);
+    unsigned long long id = texte_vers_entier(collision_id_str);
+    return annee * 100000000ULL + id;
 }
 
 
