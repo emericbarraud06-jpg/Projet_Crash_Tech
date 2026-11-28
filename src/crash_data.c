@@ -17,7 +17,7 @@ pNoeud rotationgauche(pNoeud n){
   
   n->equilibre = anc_a - 1;
   if(anc_p > 0){
-    n->equilibre = n->equilibre - an_p;
+    n->equilibre = n->equilibre - anc_p;
   }
   pivot->equilibre = anc_p - 1;
   if(n->equilibre < 0){
