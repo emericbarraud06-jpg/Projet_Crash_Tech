@@ -21,7 +21,7 @@ void afficher_accident(pNoeud accident) {
                 printf("Âge inconnu");
             } else {
             
-                printf("%u ans", vic->age);
+                printf("%d ans", vic->age);
             }
             printf(" | Genre : %s | Gravité : %s\n", libelle_genre(vic->genre), libelle_gravite(vic->gravite));
             vic = vic->suivant;
