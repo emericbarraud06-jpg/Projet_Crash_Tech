@@ -99,7 +99,7 @@ pNoeud equilibreAVL(pNoeud n){
   return n;
 }
 
-sVictime *creer_victime(int type_usager,int genre, int age,int gravite) {
+Victime *creer_victime(int type_usager,int genre, int age,int gravite) {
     Victime *v = malloc(sizeof(Victime));
     if (v == NULL) {
         exit(1);
