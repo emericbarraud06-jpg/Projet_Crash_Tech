@@ -241,38 +241,7 @@ const char *libelle_gravite(unsigned char gravite) {
     }
 }
 
-void afficher_accident(pNoeud accident) {
 
-    if (accident == NULL) {
-        printf("Aucun accident ne correspond à cette recherche.\n");
-        return;
-    }
-
-    printf("\n=== Récapitulatif de l'accident (Clé : %llu) ===\n", accident->cle);
-
-    const Vehicule *veh = accident->vehicules;
-    while (veh != NULL) {
-        printf("\nVéhicule [%s] | Motif de trajet : %s\n",veh->vehicule_id, libelle_motif_trajet(veh->motif_trajet));
-
-        const Victime *vic = veh->victimes;
-        int num_victime = 1;
-        while (vic != NULL) {
-        
-            printf("  - Victime %d (%s) : ", num_victime++, libelle_type_usager(vic->type_usager));
-            if (vic->age == AGE) {
-            
-                printf("Âge inconnu");
-            } else {
-            
-                printf("%u ans", vic->age);
-            }
-            printf(" | Genre : %s | Gravité : %s\n", libelle_genre(vic->genre), libelle_gravite(vic->gravite));
-            vic = vic->suivant;
-        }
-        veh = veh->suivant;
-    }
-    printf("====================================================\n");
-}
 
 void liberer_victimes(Victime *tete) {
     while (tete != NULL) {
@@ -301,7 +270,7 @@ void liberer_avl(pNoeud racine) {
     free(racine);
 }
 
-static int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) {
+int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) {
     int nb = 0;
     char *debut = ligne;
     ligne[strcspn(ligne, "\r\n")] = '\0';
@@ -318,7 +287,7 @@ static int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) {
     return nb;
 }
 
-static unsigned long long construire_cle(const char *annee_str, const char *collision_id_str) {
+unsigned long long construire_cle(const char *annee_str, const char *collision_id_str) {
     char tampon[32];
     snprintf(tampon, sizeof(tampon), "%s%s", annee_str, collision_id_str);
     return strtoull(tampon, NULL, 10);
