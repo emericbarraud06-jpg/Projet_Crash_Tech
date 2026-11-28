@@ -301,7 +301,117 @@ void liberer_avl(pNoeud racine) {
     free(racine);
 }
 
+static int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) {
+    int nb = 0;
+    char *debut = ligne;
+    ligne[strcspn(ligne, "\r\n")] = '\0';
 
+    while (nb < max_colonnes) {
+        colonnes[nb++] = debut;
+        char *sep = strchr(debut, ';');
+        if (sep == NULL) {
+            break;
+        }
+        *sep = '\0';
+        debut = sep + 1;
+    }
+    return nb;
+}
+
+static unsigned long long construire_cle(const char *annee_str, const char *collision_id_str) {
+    char tampon[32];
+    snprintf(tampon, sizeof(tampon), "%s%s", annee_str, collision_id_str);
+    return strtoull(tampon, NULL, 10);
+}
+
+static pNoeud charger_avl_csv(const char *chemin_fichier) {
+    FILE *fichier = fopen(chemin_fichier, "r");
+    if (fichier == NULL) {
+        perror("Erreur fatale lors de l'ouverture du fichier CSV");
+        exit(EXIT_FAILURE);
+    }
+
+    char ligne[512];
+    if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
+        fprintf(stderr, "Erreur fatale : le fichier CSV est vide ou illisible.\n");
+        fclose(fichier);
+        exit(EXIT_FAILURE);
+    }
+
+    pNoeud racine = NULL;
+    char *colonnes[9];
+    size_t numero_ligne = 1;
+
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
+        numero_ligne++;
+        if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
+            continue;
+        }
+
+        if (decouper_colonnes(ligne, colonnes, 9) < 9) {
+            fprintf(stderr, "Erreur fatale : format invalide à la ligne %zu.\n", numero_ligne);
+            fclose(fichier);
+            exit(EXIT_FAILURE);
+        }
+
+        unsigned long long cle = construire_cle(colonnes[0], colonnes[1]);
+        int annee_accident = atoi(colonnes[0]);
+        int annee_naissance = atoi(colonnes[7]);
+
+        unsigned char age = AGE;
+        if (colonnes[7][0] != '\0' && annee_naissance > 1880 && annee_naissance <= annee_accident) {
+            int diff = annee_accident - annee_naissance;
+            age = (diff < 255) ? (unsigned char)diff : AGE;
+        }
+
+        racine = ajouter_donnee_accident(
+            racine,
+            cle,
+            colonnes[2],                        /* vehicule_id */
+            (short)atoi(colonnes[8]),           /* purpose */
+            (unsigned char)atoi(colonnes[4]),   /* user_type */
+            (unsigned char)atoi(colonnes[6]),   /* gender */
+            age,
+            (unsigned char)atoi(colonnes[5])    /* severity */
+        );
+    }
+
+    fclose(fichier);
+    return racine;
+}
+
+void executer_mode_crash_data(const char *chemin_fichier) {
+    printf("Chargement des données d'accidents dans l'AVL...\n");
+    pNoeud racine = charger_avl_csv(chemin_fichier);
+    printf("Chargement terminé.\n");
+
+    char saisie_annee[32];
+    char saisie_id[32];
+
+    while (1) {
+        printf("\nEntrez l'année de l'accident (ou 'q' pour quitter) : ");
+        if (fgets(saisie_annee, sizeof(saisie_annee), stdin) == NULL) {
+            break;
+        }
+        saisie_annee[strcspn(saisie_annee, "\r\n")] = '\0';
+
+        if (strcmp(saisie_annee, "q") == 0 || strcmp(saisie_annee, "Q") == 0) {
+            break;
+        }
+
+        printf("Entrez l'identifiant de l'accident (collision_id, ex: 00000001) : ");
+        if (fgets(saisie_id, sizeof(saisie_id), stdin) == NULL) {
+            break;
+        }
+        saisie_id[strcspn(saisie_id, "\r\n")] = '\0';
+
+        unsigned long long cle_recherchee = construire_cle(saisie_annee, saisie_id);
+        pNoeud resultat = rechercher_accident(racine, cle_recherchee);
+        afficher_accident(resultat);
+    }
+
+    liberer_avl(racine);
+}
 
 
 
