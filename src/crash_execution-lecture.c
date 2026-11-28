@@ -31,6 +31,8 @@ void afficher_accident(pNoeud accident) {
     printf("====================================================\n");
 }
 
+
+
 int texte_vers_int(const char *str) { //pour passer de caractere a chiffre
     int resultat = 0;
     int signe = 1;
@@ -116,6 +118,8 @@ pNoeud charger_avl_csv(const char *chemin_fichier) {
 }
 
 
+
+
 void executer_mode_crash_data(const char *chemin_fichier) {
   
     printf("Chargement des données d'accidents dans l'AVL...\n");
@@ -149,6 +153,8 @@ void executer_mode_crash_data(const char *chemin_fichier) {
 
     liberer_avl(racine);
 }
+
+
 
 
 const char *libelle_motif_trajet(int motif) {
