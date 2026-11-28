@@ -85,7 +85,8 @@ int charger_Donnees_annee(char* fichier, AnneeAccident* donnees){ //ici on charg
                                 else if (graviteLue == 4){
                                          donnees->nbvictimes.blesseleger++;
                                 }
-                         }
+                }
+                }
                 
         }
         fclose(fichier);
