@@ -167,23 +167,26 @@ pNoeud inserer_ou_recuperer_noeud(pNoeud n,unsigned long long cle, int *h,pNoeud
 pNoeud ajouter_donnee_accident(pNoeud racine, unsigned long long cle, int *vehicule_id, int motif_trajet, int type_usager, int genre, int age, int gravite) {
     pNoeud accident = NULL;
     int h = 0;
+
+    // 1. Cherche l'accident dans l'AVL ou crée son nœud s'il n'existe pas encore 
     racine = inserer_ou_recuperer_noeud(racine, cle, &h, &accident);
 
-    // Recherche du véhicule dans la liste chaînée de l'accident
+    // 2. Parcourt les véhicules déjà associés à cet accident 
     Vehicule *veh_courant = accident->vehicules;
     while (veh_courant != NULL && strcmp(veh_courant->vehicule_id, vehicule_id) != 0) {
         veh_courant = veh_courant->suivant;
     }
 
-    // Si le véhicule n'existe pas encore, on l'ajoute en tête
+    // 3. Crée le véhicule s'il est nouveau, ou corrige son motif s'il valait 0 
     if (veh_courant == NULL) {
-    
         veh_courant = creer_vehicule(vehicule_id, motif_trajet);
         veh_courant->suivant = accident->vehicules;
         accident->vehicules = veh_courant;
+    } else if (veh_courant->motif_trajet <= 0 && motif_trajet > 0) {
+        veh_courant->motif_trajet = motif_trajet;
     }
 
-    // Ajout de la victime en tête de la liste du véhicule 
+    // 4. Ajoute la victime en tête de la liste chaînée du véhicule 
     Victime *nouvelle_victime = creer_victime(type_usager, genre, age, gravite);
     nouvelle_victime->suivant = veh_courant->victimes;
     veh_courant->victimes = nouvelle_victime;
@@ -203,43 +206,7 @@ pNoeud rechercher_accident(pNoeud n, unsigned long long cle) {
 }
 
 
-const char *libelle_motif_trajet(short motif) {
-    switch (motif) {
-        case 1:  return "Domicile - travail";
-        case 2:  return "Domicile - école";
-        case 3:  return "Courses";
-        case 4:  return "Déplacement professionnel";
-        case 5:  return "Loisirs";
-        default: return (motif >= 6) ? "Autres" : "Non renseigné";
-    }
-}
 
-const char *libelle_type_usager(unsigned char type) {
-    switch (type) {
-        case 1:  return "Conducteur";
-        case 2:  return "Passager";
-        case 3:  return "Piéton";
-        default: return "Inconnu";
-    }
-}
-
-const char *libelle_genre(unsigned char genre) {
-    switch (genre) {
-        case 1:  return "Masculin";
-        case 2:  return "Féminin";
-        default: return "Non relevé";
-    }
-}
-
-const char *libelle_gravite(unsigned char gravite) {
-    switch (gravite) {
-        case 1:  return "Indemne";
-        case 2:  return "Tué";
-        case 3:  return "Blessé grave";
-        case 4:  return "Blessé léger";
-        default: return "Inconnue";+
-    }
-}
 
 
 
@@ -289,10 +256,11 @@ int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) {
 
 unsigned long long construire_cle(const char *annee_str, const char *collision_id_str) {
     char tampon[32];
-    snprintf(tampon, sizeof(tampon), "%s%s", annee_str, collision_id_str);
+    unsigned long long annee = strtoull(annee_str, NULL, 10);
+    unsigned long long id = strtoull(collision_id_str, NULL, 10);
+    snprintf(tampon, sizeof(tampon), "%llu%08llu", annee, id);
     return strtoull(tampon, NULL, 10);
 }
-
 
 
 
