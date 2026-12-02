@@ -56,3 +56,22 @@ void nombre_de_victimes(AnneeAccident x) {
     printf(" - Gravement blessées : %d\n", x.nbvictimes.blessegrave);
     printf(" - Légèrement blessées : %d\n", x.nbvictimes.blesseleger);
 }
+
+void executer_mode_year_data(const char *chemin_fichier) {
+    AnneeAccident tab[20];
+    if (!charger_Donnees_annee(chemin_fichier, tab)) {
+        return;
+    }
+
+    int annee = -1;
+    while (annee != 0) {
+        printf("\nEntrez une annee (2005 a 2024) ou 0 pour quitter : ");
+        scanf("%d", &annee);
+
+        if (annee >= 2005 && annee <= 2024) {
+            nombre_de_victimes(tab[annee - 2005]);
+        } else if (annee != 0) {
+            printf("Annee invalide.\n");
+        }
+    }
+}
