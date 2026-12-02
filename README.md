@@ -13,8 +13,8 @@ Pyramide des âges :
   
 - Pour consulter la pyramide des âges, utiliser la commande ./crashTech AGE_DATA data.csv
 - Pour afficher la pyramide globale, appuyer sur 1
-- Pour afficher la pyramide par type d'usager, appuyer sur 2. Une fois appuyé sur 2, appuyer sur 1 pour le conducteur, 2 pour le passager et 3 pour le piéton
-- Pour afficher la pyramide par genre, appuyer sur 3. Une fois appuyé sur 3, appuyer sur 1 pour homme et 2 pour femme
+- Pour afficher la pyramide par type d'usager, appuyer sur 2. Une fois appuyé sur 2, appuyer sur 1 pour le conducteur, 2 pour le passager ou 3 pour le piéton
+- Pour afficher la pyramide par genre, appuyer sur 3. Une fois appuyé sur 3, appuyer sur 1 pour homme ou 2 pour femme
 - Pour afficher la pyramide par genre et par type d'usager (ex: femmes piétonnes), appuyer sur 4.
 - Pour quitter, appuyer sur 0.
 
