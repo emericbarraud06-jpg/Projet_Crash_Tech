@@ -1,44 +1,22 @@
-# Compilateur et options de compilation
-CC      = gcc
-CFLAGS  = -Wall -Wextra -std=c11 -O2 -Iinclude
-LDFLAGS = 
+all : crashTech
 
-# Nom de l'exécutable final attendu
-TARGET  = crashTech
+crashTech : main.o age_data.o year_data.o crash_data.o crash_execution-lecture.o
+	gcc main.o age_data.o year_data.o crash_data.o crash_execution-lecture.o -o crashTech
 
-# Dossiers du projet
-SRC_DIR = src
-OBJ_DIR = obj
+main.o : main.c age_data.h year_data.h crash_data.h
+	gcc -c main.c -o main.o
 
-# Récupère automatiquement tous les fichiers .c dans src/
-SRCS    = $(wildcard $(SRC_DIR)/*.c)
-OBJS    = $(patsubst $(SRC_DIR)/%.c, $(OBJ_DIR)/%.o, $(SRCS))
-DEPS    = $(OBJS:.o=.d)
+age_data.o : age_data.c age_data.h
+	gcc -c age_data.c -o age_data.o
 
-# Règle par défaut (exécutée quand on tape juste "make")
-all: $(TARGET)
+year_data.o : year_data.c year_data.h
+	gcc -c year_data.c -o year_data.o
 
-# Étape 2 : Assemble tous les fichiers objets (.o) pour créer l'exécutable crashTech
-$(TARGET): $(OBJS)
-	$(CC) $(OBJS) -o $(TARGET) $(LDFLAGS)
+crash_data.o : crash_data.c crash_data.h
+	gcc -c crash_data.c -o crash_data.o
 
-# Étape 1 : Compile chaque fichier .c séparément en fichier objet .o
-$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
-	@mkdir -p $(OBJ_DIR)
-	$(CC) $(CFLAGS) -MMD -MP -c $< -o $@
+crash_execution-lecture.o : crash_execution-lecture.c crash_data.h
+	gcc -c crash_execution-lecture.c -o crash_execution-lecture.o
 
-# Surveille les modifications dans les fichiers .h
--include $(DEPS)
-
-# Supprime les fichiers intermédiaires (.o et .d)
-clean:
-	rm -rf $(OBJ_DIR)
-
-# Supprime les fichiers intermédiaires ET l'exécutable crashTech
-fclean: clean
-	rm -f $(TARGET)
-
-# Recompile tout le projet depuis zéro
-re: fclean all
-
-.PHONY: all clean fclean re
+clean :
+	rm -f *.o crashTech
