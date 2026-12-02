@@ -21,7 +21,7 @@ typedef struct tableaustatique{
 }AnneeAccident;
 
 
-//ici on ajoute les prototypes de fonctions
+//ici on ajoute les prototypes de fonctions de year_data.c
 int charger_Donnees_annee(const char *nom_fichier, AnneeAccident *donnees);
 void nombre_de_victimes(AnneeAccident x);
 void executer_mode_year_data(const char *chemin_fichier);
