@@ -19,3 +19,7 @@ typedef struct tableaustatique{
   int nbaccident; // on compte le nombre d'accidents
   Severite nbvictimes; // on compte le nombre de victimes total
 }AnneeAccident;
+
+int charger_Donnees_annee(const char *nom_fichier, AnneeAccident *donnees);
+void nombre_de_victimes(AnneeAccident x);
+void executer_mode_year_data(const char *chemin_fichier);
