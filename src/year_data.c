@@ -1,4 +1,10 @@
 #include "year_data.h"
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <errno.h>
+
+#define MAX_ID 2000000
 
 // Fonction pour charger et analyser les données du fichier CSV
 int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) {
@@ -9,38 +15,63 @@ int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) {
         printf("Message d'erreur = %s \n", strerror(errno));
         return 0;
     }
-  
+
+    // Initialisation des 20 années (2005 à 2024)
+    for (int i = 0; i < 20; i++) {
+        donnees[i].annee = 2005 + i;
+        donnees[i].nbaccident = 0;
+        donnees[i].nbvictimes.indemme = 0;
+        donnees[i].nbvictimes.mort = 0;
+        donnees[i].nbvictimes.blessegrave = 0;
+        donnees[i].nbvictimes.blesseleger = 0;
+    }
+
+    // Tableau simple (20 années x 2 000 000 IDs) mis à 0 pour ne pas compter 2 fois le même accident
+    char *vus = calloc(20 * MAX_ID, 1);
+    if (vus == NULL) {
+        fclose(fichier);
+        return 0;
+    }
+
     char ligne[1024];
-    int anneeLue; 
-    int graviteLue;
+    int anneeLue, idAccident, emplacement, typeUsager, graviteLue;
+    char vehicule[32];
 
     // Ignorer la ligne d'en-tête du fichier CSV
     if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
+        free(vus);
         fclose(fichier);
         return 0;
     }
 
     // Lecture ligne par ligne
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
-        // Adaptation selon le séparateur (ici un point-virgule ;)
-        if (sscanf(ligne, "%d;%d", &anneeLue, &graviteLue) == 2) {
-            if (anneeLue == donnees->annee) {
-                donnees->nbaccident++; // On compte l'accident
+        // Colonnes : 1=annee, 2=id_accident, 3=vehicule, 4=emplacement, 5=usager, 6=gravite
+        if (sscanf(ligne, "%d;%d;%31[^;];%d;%d;%d",
+                   &anneeLue, &idAccident, vehicule, &emplacement, &typeUsager, &graviteLue) == 6) {
+            int idx = anneeLue - 2005;
+            if (idx >= 0 && idx < 20) {
+                // On compte l'accident une seule fois
+                if (idAccident >= 0 && idAccident < MAX_ID && vus[idx * MAX_ID + idAccident] == 0) {
+                    vus[idx * MAX_ID + idAccident] = 1;
+                    donnees[idx].nbaccident++;
+                }
 
                 // Comptage selon la sévérité
                 if (graviteLue == 1) {
-                    donnees->nbvictimes.indemme++;
+                    donnees[idx].nbvictimes.indemme++;
                 } else if (graviteLue == 2) {
-                    donnees->nbvictimes.mort++;
+                    donnees[idx].nbvictimes.mort++;
                 } else if (graviteLue == 3) {
-                    donnees->nbvictimes.blessegrave++;
+                    donnees[idx].nbvictimes.blessegrave++;
                 } else if (graviteLue == 4) {
-                    donnees->nbvictimes.blesseleger++;
+                    donnees[idx].nbvictimes.blesseleger++;
                 }
             }
         }
     }
-    
+
+    free(vus);
     fclose(fichier);
     return 1;
 }
