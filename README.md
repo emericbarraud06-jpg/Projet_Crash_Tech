@@ -2,16 +2,16 @@
 
 Crash_Tech est un fichier qui permet de consulter les accidents entre 2005 et 2024.
 
-- Pour faire fonctionner le projet, utiliser le makefile
+- Pour faire fonctionner le projet, utiliser le makefile ./crashTech
 
 Nombre d'accidents par année : 
 
-- Pour consulter le nombre d'accidents par année, utiliser ./crashTech YEAR_DATA data.csv
+- Pour consulter le nombre d'accidents par année, utiliser la commande ./crashTech YEAR_DATA data.csv
 - Pour consulter le nombre d'accidents sur une année spécifique, écrire une année entre 2005 et 2024
 
 Pyramide des âges :
   
-- Pour consulter la pyramide des âges, utiliser ./crashTech AGE_DATA data.csv
+- Pour consulter la pyramide des âges, utiliser la commande ./crashTech AGE_DATA data.csv
 - Pour afficher la pyramide globale, appuyer sur 1
 - Pour afficher la pyramide par type d'usager, appuyer sur 2. Une fois appuyé sur 2, appuyer sur 1 pour le conducteur, 2 pour le passager et 3 pour le piéton
 - Pour afficher la pyramide par genre, appuyer sur 3. Une fois appuyé sur 3, appuyer sur 1 pour homme et 2 pour femme
@@ -20,6 +20,6 @@ Pyramide des âges :
 
 Données liées à un accident :
   
-- Pour consulter les données liées à un accident, utiliser ./crashTech CRASH_DATA data.csv
+- Pour consulter les données liées à un accident, utiliser la commande ./crashTech CRASH_DATA data.csv
 - Pour consulter un accident spécifique, écrire une année entre 2005 et 2024 puis écrire son collision_id
 - Pour quitter, appuyer sur 'q' ou 'Q'
