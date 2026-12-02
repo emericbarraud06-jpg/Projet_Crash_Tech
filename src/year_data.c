@@ -7,7 +7,8 @@
 #define MAX_ID 2000000
 
 // Fonction pour charger et analyser les données du fichier CSV
-int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) {
+//Ici on veut charger les données pour consulter les accidents par année
+int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) { 
     FILE *fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
         printf("Ouverture du fichier impossible\n");
@@ -88,7 +89,8 @@ void nombre_de_victimes(AnneeAccident x) {
     printf(" - Légèrement blessées : %d\n", x.nbvictimes.blesseleger);
 }
 
-void executer_mode_year_data(const char *chemin_fichier) {
+//Ici on veut consulter les accidents par années (entre 2005 et 2024)
+void executer_mode_year_data(const char *chemin_fichier) { 
     AnneeAccident tab[20];
     if (!charger_Donnees_annee(chemin_fichier, tab)) {
         return;
