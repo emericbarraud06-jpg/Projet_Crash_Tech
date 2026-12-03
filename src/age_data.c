@@ -27,7 +27,7 @@ pAge creer_maillon(int age) {
     return nouveau;
 }
 
-// Insère l'âge dans la liste triée s'il n'existe pas encore, et retourne la tête de liste
+// Insère l'âge dans la liste triée s'il n'existe pas encore, et retourne la tête de la liste
 pAge ajouter_age_si_absent(pAge tete, int age) {
     // Cas 1 : Liste vide ou insertion au tout début
     if (tete == NULL || age < tete->age) {
