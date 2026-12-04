@@ -25,3 +25,5 @@ typedef struct tableaustatique{
 int charger_Donnees_annee(const char *nom_fichier, AnneeAccident *donnees);
 void nombre_de_victimes(AnneeAccident x);
 void executer_mode_year_data(const char *chemin_fichier);
+void Pire_annee_blesses(const char *chemin_fichier);
+void Meilleur_annee_blesses(const char *chemin_fichier);
