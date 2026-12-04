@@ -110,7 +110,7 @@ void executer_mode_year_data(const char *chemin_fichier) {
 }
 
 // Bonus 
-/ Pire année en terme de nombre d'accidents
+// Pire année en terme de nombre d'accidents
 void Pire_annee_accident(const char *chemin_fichier) {
     AnneeAccident tab[20];
 
