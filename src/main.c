@@ -29,6 +29,8 @@ int main(int argc, char *argv[]) {  //argc c'est le npombre de mot ecrit et argv
         executer_mode_year_data(argv[2]);
     } else if (strcmp(argv[1], "AGE_DATA") == 0) {
         lancer_age_data(argv[2]);
+    } else if (strcmp(argv[1], "PLACE_DU_MORT") == 0) {
+        executer_mode_place_du_mort(argv[2]);
     } else {
         printf("Erreur : mode inconnu (choisir CRASH_DATA, YEAR_DATA ou AGE_DATA)\n");
         return 1;
