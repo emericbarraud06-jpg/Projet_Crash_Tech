@@ -7,7 +7,7 @@
 #define MAX_ID 2000000
 
 // Fonction pour charger et analyser les données du fichier CSV
-//Ici on veut charger les données pour consulter les accidents par année
+// Ici on veut charger les données pour consulter les accidents par année
 int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) { 
     FILE *fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
