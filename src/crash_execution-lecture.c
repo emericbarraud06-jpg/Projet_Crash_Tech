@@ -81,7 +81,7 @@ void afficher_accident(pNoeud accident) {
         }
         veh = veh->suivant;
     }
-    printf("-------------------------------------------------------------\n");
+    printf("--------------------------------\n");
 }
 
 int texte_vers_int(const char *str) { // pour passer de caractere a chiffre (gère aussi le '-')
@@ -227,7 +227,7 @@ void executer_mode_place_du_mort(const char *chemin_fichier) {
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
         if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
-            continue;
+            continue;                                                       //l'instruction continue interrompt immédiatement le tour de boucle en cours et passe directement à l'itération suivante
         }
         if (decouper_colonnes(ligne, colonnes, 9) < 6) {
             continue;
