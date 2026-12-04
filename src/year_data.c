@@ -108,3 +108,82 @@ void executer_mode_year_data(const char *chemin_fichier) {
         }
     }
 }
+
+// Bonus 
+/ Pire année en terme de nombre d'accidents
+void Pire_annee_accident(const char *chemin_fichier) {
+    AnneeAccident tab[20];
+
+    // Charger les données en utilisant votre fonction existante
+    if (!charger_Donnees_annee(chemin_fichier, tab)) {
+        printf("Erreur lors du chargement des donnees pour trouver la pire annee.\n");
+        return;
+    }
+
+    int pire_idx = 0;
+    int max_accidents = tab[0].nbaccident;
+
+    // Parcourir toutes les années pour trouver celle avec le plus d'accidents
+    for (int i = 1; i < 20; i++) {
+        if (tab[i].nbaccident > max_accidents) {
+            max_accidents = tab[i].nbaccident;
+            pire_idx = i;
+        }
+    }
+
+    printf("\n=== PIRE ANNEE EN TERMES DE NOMBRE D'ACCIDENTS ===\n");
+    printf("L'annee la plus touchee est %d avec un total de %d accidents.\n", 
+           tab[pire_idx].annee, tab[pire_idx].nbaccident);
+    
+    // Optionnel : afficher le détail des victimes pour cette année
+    nombre_de_victimes(tab[pire_idx]);
+}
+
+
+// Meilleure année en termes de nombre d'accidents
+void Meilleur_annee_accident(const char *chemin_fichier) {
+    AnneeAccident tab[20];
+
+    // Charger les données en utilisant votre fonction existante
+    if (!charger_Donnees_annee(chemin_fichier, tab)) {
+        printf("Erreur lors du chargement des donnees pour trouver la meilleure annee.\n");
+        return;
+    }
+
+    int meilleur_idx = 0;
+    // On initialise avec une valeur très grande pour trouver le minimum
+    int min_accidents = -1; 
+
+    // Trouver la première année qui a des données (> 0) pour initialiser min_accidents
+    for (int i = 0; i < 20; i++) {
+        if (tab[i].nbaccident > 0) {
+            min_accidents = tab[i].nbaccident;
+            meilleur_idx = i;
+            break;
+        }
+    }
+
+    // Si aucune donnée n'a été trouvée
+    if (min_accidents == -1) {
+        printf("Aucune donnee d'accident trouvee.\n");
+        return;
+    }
+
+    // Parcourir pour trouver le minimum
+    for (int i = meilleur_idx + 1; i < 20; i++) {
+        if (tab[i].nbaccident > 0 && tab[i].nbaccident < min_accidents) {
+            min_accidents = tab[i].nbaccident;
+            meilleur_idx = i;
+        }
+    }
+
+    printf("\n=== MEILLEURE ANNEE EN TERMES DE NOMBRE D'ACCIDENTS ===\n");
+    printf("L'annee la moins touchee est %d avec un total de %d accidents.\n", 
+           tab[meilleur_idx].annee, tab[meilleur_idx].nbaccident);
+
+    // Optionnel : afficher le détail des victimes pour cette année
+    nombre_de_victimes(tab[meilleur_idx]);
+}
+
+
+
