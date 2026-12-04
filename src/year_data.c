@@ -186,4 +186,70 @@ void Meilleur_annee_accident(const char *chemin_fichier) {
 }
 
 
+// Pire année en termes de nombre de morts
+void Pire_annee_morts(const char *chemin_fichier) {
+    AnneeAccident tab[20];
 
+    if (!charger_Donnees_annee(chemin_fichier, tab)) {
+        printf("Erreur lors du chargement des donnees pour trouver la pire annee.\n");
+        return;
+    }
+
+    int pire_idx = 0;
+    int max_morts = tab[0].nbvictimes.mort;
+
+    // Parcourir toutes les années pour trouver celle avec le plus de morts
+    for (int i = 1; i < 20; i++) {
+        if (tab[i].nbvictimes.mort > max_morts) {
+            max_morts = tab[i].nbvictimes.mort;
+            pire_idx = i;
+        }
+    }
+
+    printf("\n=== PIRE ANNEE EN TERMES DE NOMBRE DE MORTS ===\n");
+    printf("L'annee la plus meurtriere est %d avec un total de %d personnes tuees.\n", 
+           tab[pire_idx].annee, tab[pire_idx].nbvictimes.mort);
+    
+    nombre_de_victimes(tab[pire_idx]);
+}
+
+// Meilleure année en termes de nombre de morts
+void Meilleur_annee_morts(const char *chemin_fichier) {
+    AnneeAccident tab[20];
+
+    if (!charger_Donnees_annee(chemin_fichier, tab)) {
+        printf("Erreur lors du chargement des donnees pour trouver la meilleure annee.\n");
+        return;
+    }
+
+    int meilleur_idx = 0;
+    int min_morts = -1;
+
+    // Trouver la première année qui a des données (> 0 accidents) pour initialiser le minimum
+    for (int i = 0; i < 20; i++) {
+        if (tab[i].nbaccident > 0) {
+            min_morts = tab[i].nbvictimes.mort;
+            meilleur_idx = i;
+            break;
+        }
+    }
+
+    if (min_morts == -1) {
+        printf("Aucune donnee trouvee.\n");
+        return;
+    }
+
+    // Parcourir pour trouver le minimum de morts parmi les années valides
+    for (int i = meilleur_idx + 1; i < 20; i++) {
+        if (tab[i].nbaccident > 0 && tab[i].nbvictimes.mort < min_morts) {
+            min_morts = tab[i].nbvictimes.mort;
+            meilleur_idx = i;
+        }
+    }
+
+    printf("\n=== MEILLEURE ANNEE EN TERMES DE NOMBRE DE MORTS ===\n");
+    printf("L'annee la moins meurtriere est %d avec un total de %d personnes tuees.\n", 
+           tab[meilleur_idx].annee, tab[meilleur_idx].nbvictimes.mort);
+
+    nombre_de_victimes(tab[meilleur_idx]);
+}
