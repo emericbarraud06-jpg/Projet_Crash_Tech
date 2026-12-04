@@ -3,6 +3,13 @@
 Crash_Tech est un fichier qui permet de consulter les accidents entre 2005 et 2024.
 
 - Pour faire fonctionner le projet, utiliser le makefile ./crashTech
+- ligne de commande à saisir : ./crashTech [MODE] fichiers/[fichier csv voulu]
+  Mode possible :
+  CRASH_DATA
+  AGE_DATA
+  YEAR_DATA
+  Fichier possible :
+  c
 
 Nombre d'accidents par année : 
 
