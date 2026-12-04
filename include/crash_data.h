@@ -1,4 +1,3 @@
-#ifndef CRASH_DATA_H
 #define CRASH_DATA_H
 
 #define AGE 255
@@ -36,4 +35,4 @@ unsigned long long construire_cle(const char *annee_str, const char *collision_i
 // Point d'entrée appelé par main.c 
 void executer_mode_crash_data(const char *chemin_fichier);
 
-#endif
+
