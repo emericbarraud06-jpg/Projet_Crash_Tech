@@ -194,8 +194,9 @@ void executer_mode_crash_data(const char *chemin_fichier) {
         if (fgets(saisie_id, sizeof(saisie_id), stdin) == NULL) {
             break;
         }
-        saisie_id[strcspn(saisie_id, "\r\n")] = '\0';
-
+        if ((saisie_annee[0] == 'q' || saisie_annee[0] == 'Q') && (saisie_annee[1] == '\n' || saisie_annee[1] == '\0')) { // Pour quitter le programme (deuxieme paranthese car ca slash n quand on rentre)    
+            break;
+        }
         unsigned long long cle_recherchee = construire_cle(saisie_annee, saisie_id);
         pNoeud resultat = rechercher_accident(racine, cle_recherchee);
         afficher_accident(resultat);
