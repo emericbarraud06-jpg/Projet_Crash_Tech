@@ -253,3 +253,81 @@ void Meilleur_annee_morts(const char *chemin_fichier) {
 
     nombre_de_victimes(tab[meilleur_idx]);
 }
+
+// Pire année en termes de nombre de blessés (graves + légers)
+void Pire_annee_blesses(const char *chemin_fichier) {
+    AnneeAccident tab[20];
+
+    if (!charger_Donnees_annee(chemin_fichier, tab)) {
+        printf("Erreur lors du chargement des donnees pour trouver la pire annee.\n");
+        return;
+    }
+
+    int pire_idx = 0;
+    int max_blesses = tab[0].nbvictimes.blessegrave + tab[0].nbvictimes.blesseleger;
+
+    // Parcourir toutes les années pour trouver celle avec le plus de blessés
+    for (int i = 1; i < 20; i++) {
+        int total_blesses = tab[i].nbvictimes.blessegrave + tab[i].nbvictimes.blesseleger;
+        if (total_blesses > max_blesses) {
+            max_blesses = total_blesses;
+            pire_idx = i;
+        }
+    }
+
+    printf("\n=== PIRE ANNEE EN TERMES DE NOMBRE DE BLESSES ===\n");
+    printf("L'annee avec le plus de blesses est %d avec un total de %d personnes blessees (%d graves, %d legeres).\n", 
+           tab[pire_idx].annee, 
+           max_blesses,
+           tab[pire_idx].nbvictimes.blessegrave,
+           tab[pire_idx].nbvictimes.blesseleger);
+    
+    nombre_de_victimes(tab[pire_idx]);
+}
+
+// Meilleure année en termes de nombre de blessés (graves + légers)
+void Meilleur_annee_blesses(const char *chemin_fichier) {
+    AnneeAccident tab[20];
+
+    if (!charger_Donnees_annee(chemin_fichier, tab)) {
+        printf("Erreur lors du chargement des donnees pour trouver la meilleure annee.\n");
+        return;
+    }
+
+    int meilleur_idx = 0;
+    int min_blesses = -1;
+
+    // Trouver la première année qui a des données (> 0 accidents) pour initialiser le minimum
+    for (int i = 0; i < 20; i++) {
+        if (tab[i].nbaccident > 0) {
+            min_blesses = tab[i].nbvictimes.blessegrave + tab[i].nbvictimes.blesseleger;
+            meilleur_idx = i;
+            break;
+        }
+    }
+
+    if (min_blesses == -1) {
+        printf("Aucune donnee trouvee.\n");
+        return;
+    }
+
+    // Parcourir pour trouver le minimum de blessés parmi les années valides
+    for (int i = meilleur_idx + 1; i < 20; i++) {
+        if (tab[i].nbaccident > 0) {
+            int total_blesses = tab[i].nbvictimes.blessegrave + tab[i].nbvictimes.blesseleger;
+            if (total_blesses < min_blesses) {
+                min_blesses = total_blesses;
+                meilleur_idx = i;
+            }
+        }
+    }
+
+    printf("\n=== MEILLEURE ANNEE EN TERMES DE NOMBRE DE BLESSES ===\n");
+    printf("L'annee avec le moins de blesses est %d avec un total de %d personnes blessees (%d graves, %d legeres).\n", 
+           tab[meilleur_idx].annee, 
+           min_blesses,
+           tab[meilleur_idx].nbvictimes.blessegrave,
+           tab[meilleur_idx].nbvictimes.blesseleger);
+
+    nombre_de_victimes(tab[meilleur_idx]);
+}
