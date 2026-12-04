@@ -107,7 +107,7 @@ int texte_vers_int(const char *str) { // pour passer de caractere a chiffre (gè
 pNoeud charger_avl_csv(const char *chemin_fichier) {
     FILE *fichier = fopen(chemin_fichier, "r");
     if (fichier == NULL) {
-        perror("Erreur d'ouverture du fichier CSV");
+        printf("Erreur d'ouverture du fichier CSV");
         exit(EXIT_FAILURE);
     }
 
@@ -203,4 +203,58 @@ void executer_mode_crash_data(const char *chemin_fichier) {
 
     // Libère toute la mémoire de l'arbre et des listes chaînées avant de quitter 
     liberer_avl(racine);
+}
+
+//4.BONUS
+
+void executer_mode_place_du_mort(const char *chemin_fichier) {
+    FILE *fichier = fopen(chemin_fichier, "r");
+    if (fichier == NULL) {
+        printf("Erreur d'ouverture du fichier CSV");
+        return;
+    }
+
+    char ligne[512];
+    // Ignorer la ligne d'en-tête 
+    if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
+        fclose(fichier);
+        return;
+    }
+
+    unsigned long total_decedes = 0;
+    unsigned long decedes_place_avant = 0;
+    char *colonnes[9];
+
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
+        if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
+            continue;
+        }
+        if (decouper_colonnes(ligne, colonnes, 9) < 6) {
+            continue;
+        }
+
+        int place = texte_vers_int(colonnes[3]);        // location : 2 = place passager avant
+        int type_usager = texte_vers_int(colonnes[4]);  // user_type : 2 = passager
+        int gravite = texte_vers_int(colonnes[5]);      // severity : 2 = tué
+
+        if (gravite == 2) {
+            total_decedes++;
+            if (place == 2 && type_usager == 2) {
+                decedes_place_avant++;
+            }
+        }
+    }
+
+    fclose(fichier);
+
+    printf("\n   Résultat du mode PLACE_DU_MORT   \n");
+    if (total_decedes == 0) {
+        printf("Aucune personne décédée trouvée dans ce fichier.\n");
+    } else {
+        double pourcentage = ((double)decedes_place_avant / (double)total_decedes) * 100.0;
+        printf("Nombre total de personnes décédées     : %lu\n", total_decedes);
+        printf("Décédées à la place passager avant     : %lu\n", decedes_place_avant);
+        printf("Pourcentage à la place du mort         : %.2f %%\n", pourcentage);
+    }
+    printf("          ---\n");
 }
