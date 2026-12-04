@@ -27,8 +27,8 @@ void nombre_de_victimes(AnneeAccident x);
 void executer_mode_year_data(const char *chemin_fichier);
 //prototype bonus
 void Pire_annee_accident(const char *chemin_fichier);
-void Meilleur_annee_accident(const char *chemin_fichier);
+void Meilleure_annee_accident(const char *chemin_fichier);
 void Pire_annee_morts(const char *chemin_fichier);
-void Meilleur_annee_morts(const char *chemin_fichier);
+void Meilleure_annee_morts(const char *chemin_fichier);
 void Pire_annee_blesses(const char *chemin_fichier);
-void Meilleur_annee_blesses(const char *chemin_fichier);
+void Meilleure_annee_blesses(const char *chemin_fichier);
