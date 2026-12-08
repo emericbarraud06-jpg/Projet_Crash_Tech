@@ -9,6 +9,7 @@ Crash_Tech est un fichier qui permet de consulter les accidents entre 2005 et 20
   - CRASH_DATA
   - AGE_DATA
   - YEAR_DATA
+  - PLACE_DU_MORT
   
   Fichier possible :
   - cy_crash_tech_small2_sorted-1.csv
