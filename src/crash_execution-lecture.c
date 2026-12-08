@@ -209,6 +209,7 @@ void executer_mode_crash_data(const char *chemin_fichier) {
 //4.BONUS
 
 void executer_mode_place_du_mort(const char *chemin_fichier) {
+    
     FILE *fichier = fopen(chemin_fichier, "r");
     if (fichier == NULL) {
         printf("Erreur d'ouverture du fichier CSV");
@@ -216,31 +217,32 @@ void executer_mode_place_du_mort(const char *chemin_fichier) {
     }
 
     char ligne[512];
-    // Ignorer la ligne d'en-tête 
+    
+    // Ignorer la ligne d'en-tête et vérifie que la premiere ligne ne soit pas vide ( et donc le tableau vide)
     if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
         fclose(fichier);
         return;
     }
-
+    //On initialise les nouvelles variables
     unsigned long total_decedes = 0;
     unsigned long decedes_place_avant = 0;
     char *colonnes[9];
 
-    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {            //parcourt le reste du fichier CSV ligne par ligne jusqu'à la fin (NULL) afin de compter tous les décès et d'isoler ceux survenus à la place passager avant
         if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
-            continue;                                                       //l'instruction continue interrompt immédiatement le tour de boucle en cours et passe directement à l'itération suivante
+            continue;                                                       //l'instruction continue interrompt immédiatement le tour de boucle en cours et passe directement à l'itération suivante si ligne nulle
         }
-        if (decouper_colonnes(ligne, colonnes, 9) < 6) {
+        if (decouper_colonnes(ligne, colonnes, 9) < 6) {   //decoupe les lignes et verifie qu'on a bien 5 colonnes
             continue;
         }
 
-        int place = texte_vers_int(colonnes[3]);        // location : 2 = place passager avant
-        int type_usager = texte_vers_int(colonnes[4]);  // user_type : 2 = passager
-        int gravite = texte_vers_int(colonnes[5]);      // severity : 2 = tué
+        int place = texte_vers_int(colonnes[3]);        // location : 2 désigne la place passager avant
+        int type_usager = texte_vers_int(colonnes[4]);  // user_type : 2 confirme qu'il s'agit bien d'un passager
+        int gravite = texte_vers_int(colonnes[5]);      // severity : 2 correspond à une victime décédée (« Tué »)
 
         if (gravite == 2) {
             total_decedes++;
-            if (place == 2 && type_usager == 2) {
+            if (place == 2 && type_usager == 2) { // si les 2 conds sont validé le count augmente
                 decedes_place_avant++;
             }
         }
@@ -251,12 +253,13 @@ void executer_mode_place_du_mort(const char *chemin_fichier) {
     printf("\nRésultat du mode PLACE_DU_MORT   \n\n");
     if (total_decedes == 0) {
         printf("Aucune personne décédée trouvée dans ce fichier.\n");
-    } else {
-        float pourcentage = ((float)decedes_place_avant / (float)total_decedes) * 100.0;
+    } 
+    else {
+        float pourcentage = ((float)decedes_place_avant / (float)total_decedes) * 100.0; //calcul du pourcentage de mort
         
         printf("Nombre total de personnes décédées     : %lu \n", total_decedes);
         printf("Décédées à la place passager avant     : %lu \n", decedes_place_avant);
-        printf("Pourcentage à la place du mort         : %f \n", pourcentage);
+        printf("Pourcentage à la place du mort         : %f % \n", pourcentage);
     }
     printf("\n\n");
 }
