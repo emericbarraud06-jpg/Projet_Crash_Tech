@@ -248,14 +248,15 @@ void executer_mode_place_du_mort(const char *chemin_fichier) {
 
     fclose(fichier);
 
-    printf("\n   Résultat du mode PLACE_DU_MORT   \n");
+    printf("\nRésultat du mode PLACE_DU_MORT   \n\n");
     if (total_decedes == 0) {
         printf("Aucune personne décédée trouvée dans ce fichier.\n");
     } else {
-        double pourcentage = ((double)decedes_place_avant / (double)total_decedes) * 100.0;
-        printf("Nombre total de personnes décédées     : %lu\n", total_decedes);
-        printf("Décédées à la place passager avant     : %lu\n", decedes_place_avant);
-        printf("Pourcentage à la place du mort         : %.2f %%\n", pourcentage);
+        float pourcentage = ((float)decedes_place_avant / (float)total_decedes) * 100.0;
+        
+        printf("Nombre total de personnes décédées     : %lu \n", total_decedes);
+        printf("Décédées à la place passager avant     : %lu \n", decedes_place_avant);
+        printf("Pourcentage à la place du mort         : %f \n", pourcentage);
     }
-    printf("          ---\n");
+    printf("\n\n");
 }
