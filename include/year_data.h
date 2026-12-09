@@ -28,12 +28,5 @@ void executer_mode_year_data(const char *chemin_fichier);
 
 //Prototype bonus
 
-// Nombre d'accidents
-void Pire_annee_accident(const char *chemin_fichier);
-void Meilleure_annee_accident(const char *chemin_fichier);
-// Nombre de morts
-void Pire_annee_morts(const char *chemin_fichier);
-void Meilleure_annee_morts(const char *chemin_fichier);
-// Nombre de blessés
-void Pire_annee_blesses(const char *chemin_fichier);
-void Meilleure_annee_blesses(const char *chemin_fichier);
+// Fonction qui regroupe tous les bonus de year_data
+void executer_bonus_year_data(const char *chemin_fichier);
