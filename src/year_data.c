@@ -8,7 +8,7 @@
 
 // Fonction pour charger et analyser les données du fichier CSV
 // Ici on veut charger les données pour consulter les accidents par année
-int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) { 
+int charger_Donnees_annee(char* nom_fichier, AnneeAccident* donnees) { 
     FILE *fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
         printf("Ouverture du fichier impossible\n");
@@ -90,7 +90,7 @@ void nombre_de_victimes(AnneeAccident x) {
 }
 
 //Ici on veut consulter les accidents par années (entre 2005 et 2024)
-void executer_mode_year_data(const char *chemin_fichier) { 
+void executer_mode_year_data(char *chemin_fichier) { 
     AnneeAccident tab[20];  // 20 = nombres d'années d'accidents entre 2005 et 2024 avec 2005 = 0 et 2024 = 19
     if (!charger_Donnees_annee(chemin_fichier, tab)) {
         return;
@@ -111,7 +111,7 @@ void executer_mode_year_data(const char *chemin_fichier) {
 
 // Bonus 
 // Pire année en terme de nombre d'accidents
-void Pire_annee_accident(const char *chemin_fichier) {
+void Pire_annee_accident(char *chemin_fichier) {
     AnneeAccident tab[20];
 
     // Charger les données en utilisant votre fonction existante
@@ -141,7 +141,7 @@ void Pire_annee_accident(const char *chemin_fichier) {
 
 
 // Meilleure année en termes de nombre d'accidents
-void Meilleure_annee_accident(const char *chemin_fichier) {
+void Meilleure_annee_accident(char *chemin_fichier) {
     AnneeAccident tab[20];
 
     // Charger les données en utilisant votre fonction existante
@@ -187,7 +187,7 @@ void Meilleure_annee_accident(const char *chemin_fichier) {
 
 
 // Pire année en termes de nombre de morts
-void Pire_annee_morts(const char *chemin_fichier) {
+void Pire_annee_morts(char *chemin_fichier) {
     AnneeAccident tab[20];
 
     if (!charger_Donnees_annee(chemin_fichier, tab)) {
@@ -214,7 +214,7 @@ void Pire_annee_morts(const char *chemin_fichier) {
 }
 
 // Meilleure année en termes de nombre de morts
-void Meilleure_annee_morts(const char *chemin_fichier) {
+void Meilleure_annee_morts(char *chemin_fichier) {
     AnneeAccident tab[20];
 
     if (!charger_Donnees_annee(chemin_fichier, tab)) {
@@ -255,7 +255,7 @@ void Meilleure_annee_morts(const char *chemin_fichier) {
 }
 
 // Pire année en termes de nombre de blessés (graves + légers)
-void Pire_annee_blesses(const char *chemin_fichier) {
+void Pire_annee_blesses(char *chemin_fichier) {
     AnneeAccident tab[20];
 
     if (!charger_Donnees_annee(chemin_fichier, tab)) {
@@ -287,7 +287,7 @@ void Pire_annee_blesses(const char *chemin_fichier) {
 }
 
 // Meilleure année en termes de nombre de blessés (graves + légers)
-void Meilleure_annee_blesses(const char *chemin_fichier) {
+void Meilleure_annee_blesses(char *chemin_fichier) {
     AnneeAccident tab[20];
 
     if (!charger_Donnees_annee(chemin_fichier, tab)) {
@@ -335,7 +335,7 @@ void Meilleure_annee_blesses(const char *chemin_fichier) {
 
 // Fonction qui regroupe tous les bonus de year_data
 // Ici on veut afficher les extremums 
-void executer_bonus_year_data(const char *chemin_fichier) {
+void executer_bonus_year_data(char *chemin_fichier) {
     
 int choix = -1; //on initialise
 
