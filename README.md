@@ -1,9 +1,9 @@
 # Projet_Crash_Tech
 
 ## Auteurs
-* **FLAMMANT Manon** — `AGE_DATA`
-* **... Chloé** — `YEAR_DATA` et `YEAR_BONUS`
-* **BARRAUD Emeric** — `CRASH_DATA`
+* **FLAMMANT Manon**  `AGE_DATA`
+* **... Chloé**  `YEAR_DATA` et `YEAR_BONUS`
+* **BARRAUD Emeric**  `CRASH_DATA`
 
 **CrashTech** est un programme en langage C permettant de consulter et d'analyser les accidents corporels de la route en France entre 2005 et 2024.
 
