@@ -1,6 +1,6 @@
 # Projet_Crash_Tech
 
-#Auteurs :
+## Auteurs :
 FLAMMANT Manon 'AGE-DATA'
 ...     Chloé  'YEAR_DATA' ET 'YEAR_BONUS'
 BARRAUD Emeric 'CRASH_DATA'
