@@ -41,7 +41,7 @@ int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) {
     // Ignorer la ligne d'en-tête du fichier CSV
     if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
         free(vus);
-        fclose(fichier);u
+        fclose(fichier);
         return 0;
     }
 
