@@ -36,8 +36,7 @@ int charger_Donnees_annee(char* nom_fichier, AnneeAccident* donnees) {
     }
 
     char ligne[1024];
-    int anneeLue, idAccident, emplacement, typeUsager, graviteLue;
-    char vehicule[32];
+    char *colonnes[9];
 
     // Ignorer la ligne d'en-tête du fichier CSV
     if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
@@ -48,27 +47,37 @@ int charger_Donnees_annee(char* nom_fichier, AnneeAccident* donnees) {
 
     // Lecture ligne par ligne
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
-        // Colonnes : 1=annee, 2=id_accident, 3=vehicule, 4=emplacement, 5=usager, 6=gravite
-        if (sscanf(ligne, "%d;%d;%31[^;];%d;%d;%d",
-                   &anneeLue, &idAccident, vehicule, &emplacement, &typeUsager, &graviteLue) == 6) {
-            int idx = anneeLue - 2005;  // Ici l'accident commence en 2005
-            if (idx >= 0 && idx < 20) {
-                // On compte l'accident une seule fois
-                if (idAccident >= 0 && idAccident < MAX_ID && vus[idx * MAX_ID + idAccident] == 0) {
-                    vus[idx * MAX_ID + idAccident] = 1;
-                    donnees[idx].nbaccident++;
-                }
+        if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
+            continue;
+        }
 
-                // Comptage selon la sévérité
-                if (graviteLue == 1) {
-                    donnees[idx].nbvictimes.indemme++; // On compte le nombre de victimes indemmes
-                } else if (graviteLue == 2) {
-                    donnees[idx].nbvictimes.mort++; // On compte le nombre de morts
-                } else if (graviteLue == 3) {
-                    donnees[idx].nbvictimes.blessegrave++; // On compte le nombre de victimes gravement blessées
-                } else if (graviteLue == 4) {
-                    donnees[idx].nbvictimes.blesseleger++; // On compte le nombre de victimes légèrement blessées
-                }
+        // Colonnes : 0=annee, 1=id_accident, 2=vehicule, 3=emplacement, 4=usager, 5=gravite
+        if (decouper_colonnes(ligne, colonnes, 9) < 6) {
+            continue;
+        }
+
+        //Renvoi a la fonction de crash data pour convertir les données qu'on lit en char pour les transferés en int afin de comparer ce que l'on trouve(Emeric)
+        int anneeLue = texte_vers_int(colonnes[0]);
+        int idAccident = texte_vers_int(colonnes[1]);
+        int graviteLue = texte_vers_int(colonnes[5]);
+
+        int idx = anneeLue - 2005;  // Ici l'accident commence en 2005
+        if (idx >= 0 && idx < 20) {
+            // On compte l'accident une seule fois
+            if (idAccident >= 0 && idAccident < MAX_ID && vus[idx * MAX_ID + idAccident] == 0) {
+                vus[idx * MAX_ID + idAccident] = 1;
+                donnees[idx].nbaccident++;
+            }
+
+            // Comptage selon la sévérité
+            if (graviteLue == 1) {
+                donnees[idx].nbvictimes.indemme++; // On compte le nombre de victimes indemmes
+            } else if (graviteLue == 2) {
+                donnees[idx].nbvictimes.mort++; // On compte le nombre de morts
+            } else if (graviteLue == 3) {
+                donnees[idx].nbvictimes.blessegrave++; // On compte le nombre de victimes gravement blessées
+            } else if (graviteLue == 4) {
+                donnees[idx].nbvictimes.blesseleger++; // On compte le nombre de victimes légèrement blessées
             }
         }
     }
