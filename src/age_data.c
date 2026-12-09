@@ -76,7 +76,8 @@ pAge trouver_maillon(pAge tete, int age) {
 }
 
 // Lit le fichier CSV et construit la liste chaînée
-pAge charger_donnees_age(char *nom_fichier) {
+// Lit le fichier CSV et construit la liste chaînée
+pAge charger_donnees_age(const char *nom_fichier) {
     FILE *fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
         printf("Erreur : impossible d'ouvrir le fichier %s\n", nom_fichier);
@@ -96,12 +97,6 @@ pAge charger_donnees_age(char *nom_fichier) {
     int annee, emplacement, type_usager, gravite, genre, annee_naissance, trajet;
     char id_accident[32];
     char id_vehicule[32];
-
-    if (cols[5][0] == '2' && cols[5][1] == '\0') {
-            if (type_usager == 1) maillon->morts_conducteurs++;
-            else if (type_usager == 2) maillon->morts_passagers++;
-            else if (type_usager == 3) maillon->morts_pietons++;
-        }
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
         int nb_lus = sscanf(ligne, "%d;%31[^;];%31[^;];%d;%d;%d;%d;%d;%d",
@@ -136,12 +131,18 @@ pAge charger_donnees_age(char *nom_fichier) {
             else if (type_usager == 2) maillon->nb_femmes_passageres++;
             else if (type_usager == 3) maillon->nb_femmes_pietonnes++;
         }
+
+        // 3. Comptage des personnes décédées (gravite == 2)
+        if (gravite == 2) {
+            if (type_usager == 1) maillon->morts_conducteurs++;
+            else if (type_usager == 2) maillon->morts_passagers++;
+            else if (type_usager == 3) maillon->morts_pietons++;
+        }
     }
 
     fclose(fichier);
     return tete;
 }
-
 // Récupère le nombre de personnes d'un maillon selon les filtres choisis
 int obtenir_compte_filtre(pAge m, int filtre_genre, int filtre_usager) {
     if (filtre_genre == 0) {
@@ -287,12 +288,14 @@ void afficher_morts_par_age(pAge tete, int age_recherche) {
     float pct_pietons = ((float)m->morts_pietons / (float)total_morts) * 100.0f;
 
     printf("\n REPARTITION DES DECES A %d ANS (Total : %d morts) \n", age_recherche, total_morts);
-    printf("Conducteurs / Passagers : %f % (%d morts : %d cond., %d pass.)\n", pct_cond_pass, morts_cond_pass, m->morts_conducteurs, m->morts_passagers);
-    printf("Pietons                 : %f % (%d morts)\n", pct_pietons, m->morts_pietons);
+    printf("Conducteurs / Passagers : %.2f %% (%d morts : %d cond., %d pass.)\n",
+           pct_cond_pass, morts_cond_pass, m->morts_conducteurs, m->morts_passagers);
+    printf("Pietons                 : %.2f %% (%d morts)\n",
+           pct_pietons, m->morts_pietons);
 }
 
 // Menu principal du mode AGE_DATA
-void lancer_age_data(char *nom_fichier) {
+void lancer_age_data(const char *nom_fichier) {
     printf("Chargement des donnees en cours...\n");
     pAge tete = charger_donnees_age(nom_fichier);
     printf("Chargement termine !\n");
@@ -307,50 +310,55 @@ void lancer_age_data(char *nom_fichier) {
         printf("5. Pourcentage de morts par age (Conducteur/Passager vs Pieton)\n");
         printf("0. Quitter le programme\n");
         printf("Votre choix : ");
-        scanf("%d", &choix);
+        if (scanf("%d", &choix) != 1) {
+            while (getchar() != '\n');
+            choix = -1;
+            continue;
+        }
 
         int filtre_genre = 0;
         int filtre_usager = 0;
 
-         if (choix == 2 || choix == 4) {
-             do{
-                 printf("Quel type d'usager ? (1: Conducteur, 2: Passager, 3: Pieton) : ");
-                 scanf("%d", &filtre_usager);
-             }while(filtre_usager != 1 && filtre_usager != 2 && filtre_usager != 3);
-         }
+        if (choix == 2 || choix == 4) {
+            do {
+                printf("Quel type d'usager ? (1: Conducteur, 2: Passager, 3: Pieton) : ");
+                scanf("%d", &filtre_usager);
+            } while (filtre_usager != 1 && filtre_usager != 2 && filtre_usager != 3);
+        }
 
-          if (choix == 3 || choix == 4) {
-             do{
-                 printf("Quel genre ? (1: Homme, 2: Femme) : ");
-                 scanf("%d", &filtre_genre);
-             }while(filtre_genre != 1 && filtre_genre != 2);   
-         }
+        if (choix == 3 || choix == 4) {
+            do {
+                printf("Quel genre ? (1: Homme, 2: Femme) : ");
+                scanf("%d", &filtre_genre);
+            } while (filtre_genre != 1 && filtre_genre != 2);
+        }
 
-         if (choix >= 1 && choix <= 4) {
-             int mode_affichage = -1;
-             do{
-                  printf("Quel mode d'affichage ? (1: Age par age, 2: Par tranches d'age) : ");
-                  scanf("%d", &mode_affichage);
-             }while(mode_affichage != 1 && mode_affichage !=2);
-             
-             if (mode_affichage == 2) {
-               afficher_par_tranches(tete, filtre_genre, filtre_usager);
-             } else if(mode_affichage == 1){
-                 afficher_pyramide(tete, filtre_genre, filtre_usager);
-             }
+        if (choix >= 1 && choix <= 4) {
+            int mode_affichage = -1;
+            do {
+                printf("Quel mode d'affichage ? (1: Age par age, 2: Par tranches d'age) : ");
+                scanf("%d", &mode_affichage);
+            } while (mode_affichage != 1 && mode_affichage != 2);
+
+            if (mode_affichage == 2) {
+                afficher_par_tranches(tete, filtre_genre, filtre_usager);
+            } else if (mode_affichage == 1) {
+                afficher_pyramide(tete, filtre_genre, filtre_usager);
+            }
         } else if (choix == 5) {
+            int age_saisi = -1;
             printf("Entrez un age (entre 0 et 120) : ");
-            int age_saisi = lire_entier_securise();
-            if (age_saisi >= 0 && age_saisi <= 120) {
+            if (scanf("%d", &age_saisi) == 1 && age_saisi >= 0 && age_saisi <= 120) {
                 afficher_morts_par_age(tete, age_saisi);
             } else {
+                while (getchar() != '\n');
                 printf("Age invalide.\n");
             }
         } else if (choix != 0) {
             printf("Choix invalide, veuillez recommencer.\n");
         }
-    
     }
+
     liberer_liste(tete);
     printf("Memoire liberee. Au revoir !\n");
 }
