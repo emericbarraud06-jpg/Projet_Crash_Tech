@@ -214,7 +214,7 @@ void executer_mode_crash_data(const char *chemin_fichier) {
     liberer_avl(racine);
 }
 
-//4.BONUS
+//4.BONUS PLACE_DU_MORT
 
 void executer_mode_place_du_mort(const char *chemin_fichier) {
     
