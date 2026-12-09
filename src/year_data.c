@@ -177,7 +177,7 @@ void Meilleure_annee_accident(const char *chemin_fichier) {
         }
     }
 
-    printf("\n=== MEILLEURE ANNEE EN TERMES DE NOMBRE D'ACCIDENTS ===\n");
+    printf("\nMEILLEURE ANNEE EN TERMES DE NOMBRE D'ACCIDENTS\n");
     printf("L'annee la moins touchee est %d avec un total de %d accidents.\n", 
            tab[meilleur_idx].annee, tab[meilleur_idx].nbaccident); // On affiche la meilleure année en nombre d'accidents
 
@@ -206,7 +206,7 @@ void Pire_annee_morts(const char *chemin_fichier) {
         }
     }
 
-    printf("\n=== PIRE ANNEE EN TERMES DE NOMBRE DE MORTS ===\n");
+    printf("\nPIRE ANNEE EN TERMES DE NOMBRE DE MORTS\n");
     printf("L'annee la plus meurtriere est %d avec un total de %d personnes tuees.\n", 
            tab[pire_idx].annee, tab[pire_idx].nbvictimes.mort); // On affiche la pire année en nombre de morts
     
@@ -247,7 +247,7 @@ void Meilleure_annee_morts(const char *chemin_fichier) {
         }
     }
 
-    printf("\n=== MEILLEURE ANNEE EN TERMES DE NOMBRE DE MORTS ===\n");
+    printf("\nMEILLEURE ANNEE EN TERMES DE NOMBRE DE MORTS \n");
     printf("L'annee la moins meurtriere est %d avec un total de %d personnes tuees.\n", 
            tab[meilleur_idx].annee, tab[meilleur_idx].nbvictimes.mort); // On affiche la meilleure année en nombre de morts
 
@@ -275,7 +275,7 @@ void Pire_annee_blesses(const char *chemin_fichier) {
         }
     }
 
-    printf("\n=== PIRE ANNEE EN TERMES DE NOMBRE DE BLESSES ===\n");
+    printf("\n PIRE ANNEE EN TERMES DE NOMBRE DE BLESSES\n");
     printf("L'annee avec le plus de blesses est %d avec un total de %d personnes blessees (%d graves, %d legeres).\n", 
            tab[pire_idx].annee, 
            max_blesses,
@@ -323,7 +323,7 @@ void Meilleure_annee_blesses(const char *chemin_fichier) {
         }
     }
 
-    printf("\n=== MEILLEURE ANNEE EN TERMES DE NOMBRE DE BLESSES ===\n");
+    printf("\nMEILLEURE ANNEE EN TERMES DE NOMBRE DE BLESSES\n");
     printf("L'annee avec le moins de blesses est %d avec un total de %d personnes blessees (%d graves, %d legeres).\n", 
            tab[meilleur_idx].annee, 
            min_blesses,
