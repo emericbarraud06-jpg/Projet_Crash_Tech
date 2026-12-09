@@ -194,6 +194,11 @@ void afficher_pyramide(pAge tete, int filtre_genre, int filtre_usager) {
 // BONUS : Affiche la pyramide des âges regroupée par tranches d'âge
 void afficher_par_tranches(pAge tete, int filtre_genre, int filtre_usager) {
      int total_personnes = 0;
+     pAge courant = tete;
+     while (courant != NULL) {
+        total_personnes = total_personnes + obtenir_compte_filtre(courant, filtre_genre, filtre_usager);
+        courant = courant->suivant;
+   }
 
 // Libère toute la mémoire allouée
 void liberer_liste(pAge tete) {
