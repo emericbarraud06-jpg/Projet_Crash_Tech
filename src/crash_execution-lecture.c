@@ -14,14 +14,14 @@ const char *libelle_motif_trajet(int motif) {  //Fonction lecture du motif du tr
         case 4:  return "Déplacement professionnel";
         case 5:  return "Loisirs";
         default:
-            if (motif >= 6) {       //Normalement on a que 5 colonnes d'infos
+            if (motif >= 6) {       //Normalement on a que 5 possibilité (1 à 5)
                 return "Autres";
             }
             return "Non renseigné";
     }
 }
 
-const char *libelle_type_usager(int type) { //F
+const char *libelle_type_usager(int type) { //Fonction lecture du type d'usager
     switch (type) {
         case 1:  return "Conducteur";
         case 2:  return "Passager";
@@ -30,7 +30,7 @@ const char *libelle_type_usager(int type) { //F
     }
 }
 
-const char *libelle_genre(int genre) {
+const char *libelle_genre(int genre) { //Fonction lecture du genre (1=homme et 2=femme)
     switch (genre) {
         case 1:  return "Masculin";
         case 2:  return "Féminin";
@@ -38,7 +38,7 @@ const char *libelle_genre(int genre) {
     }
 }
 
-const char *libelle_gravite(int gravite) {
+const char *libelle_gravite(int gravite) { //Fonction lecture de la gravité des blessures
     switch (gravite) {
         case 1:  return "Indemne";
         case 2:  return "Tué";
@@ -51,32 +51,32 @@ const char *libelle_gravite(int gravite) {
 
 //2. AFFICHAGE D'UN ACCIDENT ET LECTURE DU FICHIER CSV
 
-void afficher_accident(pNoeud accident) {
-    if (accident == NULL) {
+void afficher_accident(pNoeud accident) { 
+    if (accident == NULL) {   //Si aucun accident trouvé
         printf("Aucun accident ne correspond à cette recherche.\n");
         return;
     }
 
-    printf("\n=== Récapitulatif de l'accident (Clé : %llu) ===\n", accident->cle);
+    printf("\nRécapitulatif de l'accident (Clé : %llu)\n", accident->cle);
 
-    // Parcours de tous les véhicules de l'accident 
+    // Parcours de tous les véhicules et victime de l'accident avec double boucle while (on utilise const les pointeurs veh et vic servent uniquement à lire les données, avec l'interdiction de les modifier)
     const Vehicule *veh = accident->vehicules;
-    while (veh != NULL) {
-        printf("\nVéhicule [%s] | Motif de trajet : %s\n",
-               veh->vehicule_id, libelle_motif_trajet(veh->motif_trajet));
+    while (veh != NULL) {                                         //boucle externe-> parcourt la liste de vehicule de l'accident
+        printf("\nVéhicule [%s] | Motif de trajet : %s\n", veh->vehicule_id, libelle_motif_trajet(veh->motif_trajet));
 
         // Parcours de toutes les victimes de ce véhicule 
         const Victime *vic = veh->victimes;
         int num_victime = 1;
-        while (vic != NULL) {
+        
+        while (vic != NULL) {                                     //boucle interne-> parcourt les victimes de ce vehicule
             printf("  - Victime %d (%s) : ", num_victime++, libelle_type_usager(vic->type_usager));
             if (vic->age == AGE) {
                 printf("Âge inconnu");
-            } else {
+            } 
+            else {
                 printf("%d ans", vic->age);
             }
-            printf(" | Genre : %s | Gravité : %s\n",
-                   libelle_genre(vic->genre), libelle_gravite(vic->gravite));
+            printf(" | Genre : %s | Gravité : %s\n", libelle_genre(vic->genre), libelle_gravite(vic->gravite));
             vic = vic->suivant;
         }
         veh = veh->suivant;
