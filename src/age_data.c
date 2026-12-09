@@ -203,6 +203,14 @@ void afficher_par_tranches(pAge tete, int filtre_genre, int filtre_usager) {
          printf("\nAucune personne trouvee pour ces criteres.\n");
          return;
     }
+     int tranches[5] = {0, 0, 0, 0, 0};
+     char *noms_tranches[5] = {
+         "0 - 17 ans (Mineurs)      ",
+         "18 - 24 ans (Jeunes)      ",
+         "25 - 44 ans (Adultes)     ",
+         "45 - 64 ans (Seniors)     ",
+         "65 ans et + (Aines)       "
+    };
 
 // Libère toute la mémoire allouée
 void liberer_liste(pAge tete) {
