@@ -173,7 +173,7 @@ pNoeud charger_avl_csv(const char *chemin_fichier) {
 
 //3. MENU INTERACTIF DU MODE CRASH_DATA
 
-void executer_mode_crash_data(const char *chemin_fichier) {
+void executer_mode_crash_data( char *chemin_fichier) {
     printf("Chargement des données d'accidents dans l'AVL...\n");
     pNoeud racine = charger_avl_csv(chemin_fichier);
     printf("Chargement terminé.\n");
