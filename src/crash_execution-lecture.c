@@ -195,10 +195,19 @@ void executer_mode_crash_data(const char *chemin_fichier) {
 
         // On convertit en nombre et on vérifie que c'est bien entre 2005 et 2024 
         int annee = texte_vers_int(saisie_annee);
-        while(annee < 2005 || annee > 2024){
-              printf("Annee invalide ! Veuillez entrer une annee entre 2005 et 2024.\n");
-              scanf("%31s", saisie_annee);
-              int annee = texte_vers_int(saisie_annee);
+        while (annee < 2005 || annee > 2024) {
+            printf("Annee invalide ! Veuillez entrer une annee entre 2005 et 2024 (ou 0 pour quitter) : ");
+            scanf("%31s", saisie_annee);
+
+            if (strcmp(saisie_annee, "0") == 0) {
+                break; // Permet de quitter même après une erreur de saisie
+            }
+            annee = texte_vers_int(saisie_annee); // SANS "int" devant !
+        }
+
+        // Si l'utilisateur a tapé 0 dans le petit while, on sort aussi du grand while
+        if (strcmp(saisie_annee, "0") == 0) {
+            break;
         }
           
         // L'année est bonne : on lit l'identifiant et on lance la recherche 
@@ -209,7 +218,6 @@ void executer_mode_crash_data(const char *chemin_fichier) {
         pNoeud resultat = rechercher_accident(racine, cle_recherchee);
         afficher_accident(resultat);
     }
-
     // Libère toute la mémoire de l'arbre et des listes chaînées avant de quitter 
     liberer_avl(racine);
 }
