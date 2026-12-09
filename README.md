@@ -22,6 +22,7 @@ Nombre d'accidents par année :
 
 - Pour consulter le nombre d'accidents par année, utiliser la commande ./crashTech YEAR_DATA data.csv
 - Pour consulter le nombre d'accidents sur une année spécifique, écrire une année entre 2005 et 2024
+- Si vous voulez consulter les extremums, utiliser la commande ./crashTech YEAR_BONUS data.csv
 
 Pyramide des âges :
   
