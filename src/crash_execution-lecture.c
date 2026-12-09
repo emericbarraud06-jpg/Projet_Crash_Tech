@@ -181,9 +181,6 @@ void executer_mode_crash_data( char *chemin_fichier) {
     char saisie_annee[32];
     char saisie_id[32];
 
-    char saisie_annee[32];
-    char saisie_id[32];
-
     while (1) {     //Fait le programme en continue car 1 est toujours vrai
         printf("\nEntrez l'annee de l'accident (entre 2005 et 2024) ou 0 pour quitter : ");
         scanf("%31s", saisie_annee);
