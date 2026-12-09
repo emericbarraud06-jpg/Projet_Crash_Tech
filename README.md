@@ -8,7 +8,7 @@ Crash_Tech est un fichier qui permet de consulter les accidents entre 2005 et 20
 ## Prérequis et arborescence :
 
 Le projet nécessite un environnement Linux équipé du compilateur gcc et de l'utilitaire make.
-'''
+'''text
 ├── Makefile
 ├── README.md
 ├── include/
