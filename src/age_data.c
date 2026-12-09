@@ -168,7 +168,7 @@ void afficher_pyramide(pAge tete, int filtre_genre, int filtre_usager) {
         return;
     }
 
-    printf("\n--- PYRAMIDE DES AGES (Total : %d personnes) ---\n", total_personnes);
+    printf("\n- PYRAMIDE DES AGES (Total : %d personnes) -\n", total_personnes);
     printf("Age | Pourcentage | Graphique\n");
     printf("----+-------------+----------------------------------------\n");
 
