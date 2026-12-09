@@ -190,6 +190,11 @@ void afficher_pyramide(pAge tete, int filtre_genre, int filtre_usager) {
     }
 }
 
+
+// BONUS : Affiche la pyramide des âges regroupée par tranches d'âge
+void afficher_par_tranches(pAge tete, int filtre_genre, int filtre_usager) {
+     int total_personnes = 0;
+
 // Libère toute la mémoire allouée
 void liberer_liste(pAge tete) {
     pAge courant = tete;
