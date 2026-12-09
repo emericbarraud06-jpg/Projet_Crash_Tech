@@ -1,4 +1,5 @@
 #include "year_data.h"
+#include "crash_data.h"  //pour les fonctions decouper colonnes et texte vers int (Emeric)
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
