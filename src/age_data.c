@@ -299,7 +299,7 @@ void lancer_age_data(char *nom_fichier) {
             printf("Choix invalide, veuillez recommencer.\n");
         }
     
-
+    }
     liberer_liste(tete);
     printf("Memoire liberee. Au revoir !\n");
 }
