@@ -14,6 +14,10 @@ typedef struct MaillonAge {
     int nb_femmes_passageres;
     int nb_femmes_pietonnes;
 
+    int morts_conducteurs;
+    int morts_passagers;
+    int morts_pietons;
+
     struct MaillonAge *suivant;
 } MaillonAge;
 
