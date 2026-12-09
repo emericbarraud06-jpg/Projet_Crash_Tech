@@ -97,6 +97,7 @@ Ligne de commande à saisir :
 * Appuyer sur **2** pour afficher la pyramide par type d'usager, puis appuyer sur **1** pour le conducteur, **2** pour le passager ou **3** pour le piéton.
 * Appuyer sur **3** pour afficher la pyramide par genre, puis appuyer sur **1** pour homme ou **2** pour femme.
 * Appuyer sur **4** pour afficher la pyramide par genre et par type d'usager (ex. : femmes piétonnes).
+* Appuyer sur **5** pour afficher le pourcentage de mort par age(conducteur/passager vs pieton).
 * Appuyer sur **0** pour quitter.
 
 ### Données détaillées d'un accident (`CRASH_DATA`)
