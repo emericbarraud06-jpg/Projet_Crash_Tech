@@ -131,7 +131,7 @@ pNoeud charger_avl_csv( char *chemin_fichier) {
 
         // Ignore les éventuelles lignes vides
         if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
-            continue;
+            continue;   // coninue c'est comme break mais on sort pas du while juste on passe à l'iteration suivante 
         }
 
         // Découpe la ligne en 9 morceaux grâce aux points-virgules
