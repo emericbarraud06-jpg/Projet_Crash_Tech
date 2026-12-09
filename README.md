@@ -23,6 +23,17 @@ Nombre d'accidents par année :
 - Pour consulter le nombre d'accidents par année, utiliser la commande ./crashTech YEAR_DATA data.csv
 - Pour consulter le nombre d'accidents sur une année spécifique, écrire une année entre 2005 et 2024
 - Si vous voulez consulter les extremums, utiliser la commande ./crashTech YEAR_BONUS data.csv
+  
+Menu YEAR_BONUS :
+
+  - Pour consulter la pire année en nombre d'accidents par année, appuyer sur 1
+  - Pour consulter la meilleure année en nombre d'accidents par année, appuyer sur 2
+  - Pour consulter la pire année en nombre de morts par année, appuyer sur 3
+  - Pour consulter la meilleure année en nombre de morts par année, appuyer sur 4
+  - Pour consulter la pire année en nombre de blessés par année, appuyer sur 5
+  - Pour consulter la meilleure année en nombre de blessés par année, appuyer sur 6
+  - Pour tout afficher, appuyer sur 7
+  - Pour quitter, appuyer sur 0
 
 Pyramide des âges :
   
@@ -31,7 +42,7 @@ Pyramide des âges :
 - Pour afficher la pyramide par type d'usager, appuyer sur 2. Une fois appuyé sur 2, appuyer sur 1 pour le conducteur, 2 pour le passager ou 3 pour le piéton
 - Pour afficher la pyramide par genre, appuyer sur 3. Une fois appuyé sur 3, appuyer sur 1 pour homme ou 2 pour femme
 - Pour afficher la pyramide par genre et par type d'usager (ex: femmes piétonnes), appuyer sur 4.
-- Pour quitter, appuyer sur 0.
+- Pour quitter, appuyer sur 0
 
 Données liées à un accident :
   
