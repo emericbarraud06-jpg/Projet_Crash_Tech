@@ -255,6 +255,18 @@ printf("\n--- REPARTITION PAR TRANCHES D'AGE (Total : %d personnes) ---\n", tota
      }
  }
 
+// Libère toute la mémoire allouée
+void liberer_liste(pAge tete) {
+    pAge courant = tete;
+    pAge a_supprimer = NULL;
+
+    while (courant != NULL) {
+        a_supprimer = courant;
+        courant = courant->suivant;
+        free(a_supprimer);
+    }
+}
+
 // Menu principal du mode AGE_DATA
 void lancer_age_data(char *nom_fichier) {
     printf("Chargement des donnees en cours...\n");
