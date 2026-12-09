@@ -228,17 +228,7 @@ courant = tete;
          }
          courant = courant->suivant;
      }
-// Libère toute la mémoire allouée
-void liberer_liste(pAge tete) {
-    pAge courant = tete;
-    pAge a_supprimer = NULL;
 
-    while (courant != NULL) {
-        a_supprimer = courant;
-        courant = courant->suivant;
-        free(a_supprimer);
-    }
-}
 printf("\n--- REPARTITION PAR TRANCHES D'AGE (Total : %d personnes) ---\n", total_personnes);
      printf("Tranche d'age              | Pourcentage | Graphique\n");
      printf("---------------------------+-------------+----------------------------------\n");
