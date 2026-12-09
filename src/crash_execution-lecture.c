@@ -60,13 +60,13 @@ void afficher_accident(pNoeud accident) {
 
     printf("\nRécapitulatif de l'accident (Clé : %llu)\n", accident->cle);
 
-    // Parcours de tous les véhicules et victime de l'accident avec double boucle while (on utilise const les pointeurs veh et vic servent uniquement à lire les données, avec l'interdiction de les modifier)
-    const Vehicule *veh = accident->vehicules;
+    // Parcours de tous les véhicules et victime de l'accident avec double boucle while 
+    Vehicule *veh = accident->vehicules;
     while (veh != NULL) {                                         //boucle externe-> parcourt la liste de vehicule de l'accident
         printf("\nVéhicule [%s] | Motif de trajet : %s\n", veh->vehicule_id, libelle_motif_trajet(veh->motif_trajet));
 
         // Parcours de toutes les victimes de ce véhicule 
-        const Victime *vic = veh->victimes;
+        Victime *vic = veh->victimes;
         int num_victime = 1;
         
         while (vic != NULL) {                                     //boucle interne-> parcourt les victimes de ce vehicule
@@ -85,7 +85,7 @@ void afficher_accident(pNoeud accident) {
     printf("--------------------------------\n");
 }
 
-int texte_vers_int(const char *str) { // pour passer de caractere a chiffre (gère aussi le '-')
+int texte_vers_int(char *str) { // pour passer de caractere a chiffre (gère aussi le '-')
     int resultat = 0;
     int signe = 1; //mémorise si le nombre est positive ou négative
     int i = 0;
