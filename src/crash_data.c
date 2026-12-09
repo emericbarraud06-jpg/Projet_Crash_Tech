@@ -257,7 +257,7 @@ void liberer_avl(pNoeud racine) { // liberation avl (parcours postfixe : gauche,
 
 //OUTILS DE DÉCOUPAGE CSV ET CONSTRUCTION DE CLÉ
  
-int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) { // pour delimitter chaque colonne et donc accidents
+int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) { // pour delimitter chaque colonne et donc accidents, + pour fonction age et year
     int nb = 0;
     colonnes[nb++] = ligne; // La 1re colonne commence tout au début de la ligne
 
@@ -274,7 +274,7 @@ int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) { // pour
     return nb;
 }
 
-unsigned long long texte_vers_entier(char *str) { // pour passer les caracteres de l'annee et de l'id en chiffre pour la clé
+unsigned long long texte_vers_entier(char *str) { // pour passer les caracteres de l'annee et de l'id en chiffre pour la clé, + pour fonction age et year
     unsigned long long resultat = 0;
     for (int i = 0; str[i] >= '0' && str[i] <= '9'; i++) {
         resultat = resultat * 10 + (str[i] - '0'); // soustraire '0' donne directement la valeur du caractere en chiffre
