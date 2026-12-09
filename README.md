@@ -7,7 +7,6 @@
 
 **CrashTech** est un programme en langage C permettant de consulter et d'analyser les accidents corporels de la route en France entre 2005 et 2024.
 
----
 
 ## Prérequis et arborescence
 
@@ -35,7 +34,6 @@ Le projet nécessite un environnement **Linux** équipé du compilateur `gcc` et
     └── cy_crash_tech_big_sorted.csv
 ```
 
----
 
 ## Compilation
 
@@ -51,7 +49,6 @@ Pour supprimer l'exécutable et les éventuels fichiers objets (`.o`) :
 make clean
 ```
 
----
 
 ## Exécution
 
@@ -75,7 +72,6 @@ Ligne de commande à saisir :
 * `cy_crash_tech_big_shuffled.csv`
 * `cy_crash_tech_big_sorted.csv`
 
----
 
 ## Guide d'utilisation
 
