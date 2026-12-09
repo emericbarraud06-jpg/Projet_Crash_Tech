@@ -335,10 +335,43 @@ void Meilleure_annee_blesses(const char *chemin_fichier) {
 
 // Fonction qui regroupe tous les bonus de year_data
 void executer_bonus_year_data(const char *chemin_fichier) {
-    Pire_annee_accident(chemin_fichier);
-    Meilleure_annee_accident(chemin_fichier);
-    Pire_annee_morts(chemin_fichier);
-    Meilleure_annee_morts(chemin_fichier);
-    Pire_annee_blesses(chemin_fichier);
-    Meilleure_annee_blesses(chemin_fichier);
+    
+int choix = -1; //on initialise
+
+    while (choix != 0) {
+        printf("\n MENU BONUS YEAR_DATA\n\n");
+        printf("1. Pire annee (nombre d'accidents)\n");
+        printf("2. Meilleure annee (nombre d'accidents)\n");
+        printf("3. Pire annee (nombre de morts)\n");
+        printf("4. Meilleure annee (nombre de morts)\n");
+        printf("5. Pire annee (nombre de blesses)\n");
+        printf("6. Meilleure annee (nombre de blesses)\n");
+        printf("7. Tout afficher d'un coup\n");
+        printf("0. Quitter\n");
+        printf("Votre choix : ");
+        scanf("%d", &choix);
+
+        if (choix == 1) {
+            Pire_annee_accident(chemin_fichier);
+        } else if (choix == 2) {
+            Meilleure_annee_accident(chemin_fichier);
+        } else if (choix == 3) {
+            Pire_annee_morts(chemin_fichier);
+        } else if (choix == 4) {
+            Meilleure_annee_morts(chemin_fichier);
+        } else if (choix == 5) {
+            Pire_annee_blesses(chemin_fichier);
+        } else if (choix == 6) {
+            Meilleure_annee_blesses(chemin_fichier);
+        } else if (choix == 7) {
+            Pire_annee_accident(chemin_fichier);
+            Meilleure_annee_accident(chemin_fichier);
+            Pire_annee_morts(chemin_fichier);
+            Meilleure_annee_morts(chemin_fichier);
+            Pire_annee_blesses(chemin_fichier);
+            Meilleure_annee_blesses(chemin_fichier);
+        } else if (choix != 0) {
+            printf("Choix invalide, veuillez recommencer.\n");
+        }
+    }
 }
