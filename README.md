@@ -47,7 +47,7 @@ Données liées à un accident :
   
 - Pour consulter les données liées à un accident, utiliser la commande ./crashTech CRASH_DATA data.csv
 - Pour consulter un accident spécifique, écrire une année entre 2005 et 2024 puis écrire son collision_id
-- Pour quitter, appuyer sur 'q' ou 'Q'
+- Pour quitter, appuyer sur 0
 
 Place du mort :
 
