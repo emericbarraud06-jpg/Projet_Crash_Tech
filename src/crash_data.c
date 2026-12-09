@@ -106,7 +106,7 @@ Victime *creer_victime(int type_usager, int genre, int age, int gravite) { // de
     return v;
 }
 
-Vehicule *creer_vehicule(const char *vehicule_id, int motif_trajet) { //definition chaine vehicule
+Vehicule *creer_vehicule(char *vehicule_id, int motif_trajet) { //definition chaine vehicule
     Vehicule *veh = malloc(sizeof(Vehicule));
     if (veh == NULL) {
         exit(1);
@@ -182,7 +182,7 @@ pNoeud inserer_ou_recuperer_noeud(pNoeud n, unsigned long long cle, int *h, pNoe
     return n;
 }
 
-pNoeud ajouter_donnee_accident(pNoeud racine, unsigned long long cle, const char *vehicule_id, int motif_trajet, int type_usager, int genre, int age, int gravite) {
+pNoeud ajouter_donnee_accident(pNoeud racine, unsigned long long cle, char *vehicule_id, int motif_trajet, int type_usager, int genre, int age, int gravite) {
     pNoeud accident = NULL;
     int h = 0;
 
@@ -274,7 +274,7 @@ int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) { // pour
     return nb;
 }
 
-unsigned long long texte_vers_entier(const char *str) { // pour passer les caracteres de l'annee et de l'id en chiffre pour la clé
+unsigned long long texte_vers_entier(char *str) { // pour passer les caracteres de l'annee et de l'id en chiffre pour la clé
     unsigned long long resultat = 0;
     for (int i = 0; str[i] >= '0' && str[i] <= '9'; i++) {
         resultat = resultat * 10 + (str[i] - '0'); // soustraire '0' donne directement la valeur du caractere en chiffre
@@ -282,7 +282,7 @@ unsigned long long texte_vers_entier(const char *str) { // pour passer les carac
     return resultat;
 }
 
-unsigned long long construire_cle(const char *annee_str, const char *collision_id_str) { // on crée la clé unique
+unsigned long long construire_cle(char *annee_str, char *collision_id_str) { // on crée la clé unique
     unsigned long long annee = texte_vers_entier(annee_str);
     unsigned long long id = texte_vers_entier(collision_id_str);
     // Multiplier l'année par 100 000 000 décale de 8 zéros à gauche pour coller l'ID (ex: 200500000004)
