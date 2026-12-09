@@ -86,18 +86,20 @@ void afficher_accident(pNoeud accident) {
 
 int texte_vers_int(const char *str) { // pour passer de caractere a chiffre (gère aussi le '-')
     int resultat = 0;
-    int signe = 1;
+    int signe = 1; //mémorise si le nombre est positive ou négative
     int i = 0;
 
-    if (str[i] == '-') {
+    //détéction du signe
+    if (str[i] == '-') { 
         signe = -1;
         i++;
     } else if (str[i] == '+') {
         i++;
     }
 
+    //lecture et construction du nombre 
     while (str[i] >= '0' && str[i] <= '9') {
-        resultat = resultat * 10 + (str[i] - '0');
+        resultat = resultat * 10 + (str[i] - '0'); //on utilise la charte ascii
         i++;
     }
 
