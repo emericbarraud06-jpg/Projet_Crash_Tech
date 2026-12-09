@@ -41,7 +41,7 @@ int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) {
     // Ignorer la ligne d'en-tête du fichier CSV
     if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
         free(vus);
-        fclose(fichier);
+        fclose(fichier);u
         return 0;
     }
 
@@ -91,7 +91,7 @@ void nombre_de_victimes(AnneeAccident x) {
 
 //Ici on veut consulter les accidents par années (entre 2005 et 2024)
 void executer_mode_year_data(const char *chemin_fichier) { 
-    AnneeAccident tab[20];
+    AnneeAccident tab[20];  // 20 = nombres d'années d'accidents entre 2005 et 2024 avec 2005 = 0 et 2024 = 19
     if (!charger_Donnees_annee(chemin_fichier, tab)) {
         return;
     }
@@ -133,7 +133,7 @@ void Pire_annee_accident(const char *chemin_fichier) {
 
     printf("\n=== PIRE ANNEE EN TERMES DE NOMBRE D'ACCIDENTS ===\n");
     printf("L'annee la plus touchee est %d avec un total de %d accidents.\n", 
-           tab[pire_idx].annee, tab[pire_idx].nbaccident);
+           tab[pire_idx].annee, tab[pire_idx].nbaccident); // On affiche la pire année en nombre d'accidents
     
     // Optionnel : afficher le détail des victimes pour cette année
     nombre_de_victimes(tab[pire_idx]);
@@ -179,7 +179,7 @@ void Meilleure_annee_accident(const char *chemin_fichier) {
 
     printf("\n=== MEILLEURE ANNEE EN TERMES DE NOMBRE D'ACCIDENTS ===\n");
     printf("L'annee la moins touchee est %d avec un total de %d accidents.\n", 
-           tab[meilleur_idx].annee, tab[meilleur_idx].nbaccident);
+           tab[meilleur_idx].annee, tab[meilleur_idx].nbaccident); // On affiche la meilleure année en nombre d'accidents
 
     // Optionnel : afficher le détail des victimes pour cette année
     nombre_de_victimes(tab[meilleur_idx]);
@@ -208,7 +208,7 @@ void Pire_annee_morts(const char *chemin_fichier) {
 
     printf("\n=== PIRE ANNEE EN TERMES DE NOMBRE DE MORTS ===\n");
     printf("L'annee la plus meurtriere est %d avec un total de %d personnes tuees.\n", 
-           tab[pire_idx].annee, tab[pire_idx].nbvictimes.mort);
+           tab[pire_idx].annee, tab[pire_idx].nbvictimes.mort); // On affiche la pire année en nombre de morts
     
     nombre_de_victimes(tab[pire_idx]);
 }
@@ -249,7 +249,7 @@ void Meilleure_annee_morts(const char *chemin_fichier) {
 
     printf("\n=== MEILLEURE ANNEE EN TERMES DE NOMBRE DE MORTS ===\n");
     printf("L'annee la moins meurtriere est %d avec un total de %d personnes tuees.\n", 
-           tab[meilleur_idx].annee, tab[meilleur_idx].nbvictimes.mort);
+           tab[meilleur_idx].annee, tab[meilleur_idx].nbvictimes.mort); // On affiche la meilleure année en nombre de morts
 
     nombre_de_victimes(tab[meilleur_idx]);
 }
@@ -280,7 +280,8 @@ void Pire_annee_blesses(const char *chemin_fichier) {
            tab[pire_idx].annee, 
            max_blesses,
            tab[pire_idx].nbvictimes.blessegrave,
-           tab[pire_idx].nbvictimes.blesseleger);
+           tab[pire_idx].nbvictimes.blesseleger); // On affiche la pire année en nombre de blessés
+
     
     nombre_de_victimes(tab[pire_idx]);
 }
@@ -327,7 +328,7 @@ void Meilleure_annee_blesses(const char *chemin_fichier) {
            tab[meilleur_idx].annee, 
            min_blesses,
            tab[meilleur_idx].nbvictimes.blessegrave,
-           tab[meilleur_idx].nbvictimes.blesseleger);
+           tab[meilleur_idx].nbvictimes.blesseleger); // On affiche la meilleure année en nombre de blessés
 
     nombre_de_victimes(tab[meilleur_idx]);
 }
