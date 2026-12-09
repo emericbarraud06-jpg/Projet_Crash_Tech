@@ -64,3 +64,72 @@ pAge charger_donnees_age(char *nom_fichier) {
     fclose(fichier);
     return tete;
 }
+
+int charger_Donnees_annee(char* nom_fichier, AnneeAccident* donnees) { 
+    FILE *fichier = fopen(nom_fichier, "r");
+    if (fichier == NULL) {
+        printf("Ouverture du fichier impossible\n");
+        printf("code d'erreur = %d \n", errno);
+        printf("Message d'erreur = %s \n", strerror(errno));
+        return 0;
+    }
+
+    // Initialisation des 20 années (2005 à 2024)
+    for (int i = 0; i < 20; i++) {
+        donnees[i].annee = 2005 + i;
+        donnees[i].nbaccident = 0;
+        donnees[i].nbvictimes.indemme = 0;
+        donnees[i].nbvictimes.mort = 0;
+        donnees[i].nbvictimes.blessegrave = 0;
+        donnees[i].nbvictimes.blesseleger = 0;
+    }
+
+    // Tableau simple (20 années x 2 000 000 IDs) mis à 0 pour ne pas compter 2 fois le même accident
+    char *vus = calloc(20 * MAX_ID, 1); // Ici calloc est utilisé pour ne pas compter 2 fois le même accident
+    if (vus == NULL) {
+        fclose(fichier);
+        return 0;
+    }
+
+    char ligne[1024];
+    int anneeLue, idAccident, emplacement, typeUsager, graviteLue;
+    char vehicule[32];
+
+    // Ignorer la ligne d'en-tête du fichier CSV
+    if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
+        free(vus);
+        fclose(fichier);
+        return 0;
+    }
+
+    // Lecture ligne par ligne
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
+        // Colonnes : 1=annee, 2=id_accident, 3=vehicule, 4=emplacement, 5=usager, 6=gravite
+        if (sscanf(ligne, "%d;%d;%31[^;];%d;%d;%d",
+                   &anneeLue, &idAccident, vehicule, &emplacement, &typeUsager, &graviteLue) == 6) {
+            int idx = anneeLue - 2005;  // Ici l'accident commence en 2005
+            if (idx >= 0 && idx < 20) {
+                // On compte l'accident une seule fois
+                if (idAccident >= 0 && idAccident < MAX_ID && vus[idx * MAX_ID + idAccident] == 0) {
+                    vus[idx * MAX_ID + idAccident] = 1;
+                    donnees[idx].nbaccident++;
+                }
+
+                // Comptage selon la sévérité
+                if (graviteLue == 1) {
+                    donnees[idx].nbvictimes.indemme++; // On compte le nombre de victimes indemmes
+                } else if (graviteLue == 2) {
+                    donnees[idx].nbvictimes.mort++; // On compte le nombre de morts
+                } else if (graviteLue == 3) {
+                    donnees[idx].nbvictimes.blessegrave++; // On compte le nombre de victimes gravement blessées
+                } else if (graviteLue == 4) {
+                    donnees[idx].nbvictimes.blesseleger++; // On compte le nombre de victimes légèrement blessées
+                }
+            }
+        }
+    }
+
+    free(vus);
+    fclose(fichier);
+    return 1;
+}
