@@ -1,4 +1,5 @@
 #include "age_data.h"
+#include "crash_data.h" //pour les fonctions decouper colonne et texte vers int (Emeric)
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -77,34 +78,45 @@ pAge trouver_maillon(pAge tete, int age) {
 
 // Lit le fichier CSV et construit la liste chaînée
 pAge charger_donnees_age(char *nom_fichier) {
+    
     FILE *fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
-        printf("Erreur : impossible d'ouvrir le fichier %s\n", nom_fichier);
+        printf("Erreur : impossible d'ouvrir le fichier %s\n", nom_fichier); //Pas de fichier
         exit(1);
     }
 
     pAge tete = NULL;
     char ligne[256];
 
-    // Ignorer la ligne d'en-tête
+   // Ignorer la ligne d'en-tête
     if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
         printf("Erreur : le fichier est vide.\n");
         fclose(fichier);
         exit(1);
     }
 
-    int annee, emplacement, type_usager, gravite, genre, annee_naissance, trajet;
-    char id_accident[32];
-    char id_vehicule[32];
+    char *colonnes[9];
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
-        int nb_lus = sscanf(ligne, "%d;%31[^;];%31[^;];%d;%d;%d;%d;%d;%d",
-                            &annee, id_accident, id_vehicule, &emplacement,
-                            &type_usager, &gravite, &genre, &annee_naissance, &trajet);
-
-        if (nb_lus != 9) {
+        if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
             continue;
         }
+
+        if (decouper_colonnes(ligne, colonnes, 9) < 8) { //Fonction a trouver dans le crash data pour verifier le bon nombre de colonne
+            continue;
+        }
+
+        // Si l'année ou l'année de naissance est vide, impossible de calculer l'âge
+        if (colonnes[0][0] == '\0' || colonnes[7][0] == '\0') {
+            continue;
+        }
+
+        //fonction aussi dans le crash data pour tout passer en int( on les lit de base en char pour que meme quand il n'y est rien dans la colonne ca fonctionne(demander à emeric)
+        int annee = texte_vers_int(colonnes[0]); 
+        int type_usager = texte_vers_int(colonnes[4]);
+        int gravite = texte_vers_int(colonnes[5]);
+        int genre = texte_vers_int(colonnes[6]);
+        int annee_naissance = texte_vers_int(colonnes[7]);
 
         int age = annee - annee_naissance;
         if (age < 0 || age > 120 || annee_naissance < 1900) {
