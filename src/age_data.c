@@ -211,7 +211,23 @@ void afficher_par_tranches(pAge tete, int filtre_genre, int filtre_usager) {
          "45 - 64 ans (Seniors)     ",
          "65 ans et + (Aines)       "
     };
+courant = tete;
+     while (courant != NULL) {
+         int nb = obtenir_compte_filtre(courant, filtre_genre, filtre_usager);
 
+         if (courant->age <= 17) {
+             tranches[0] += nb;
+         } else if (courant->age <= 24) {
+            tranches[1] += nb;
+         } else if (courant->age <= 44) {
+             tranches[2] += nb;
+         } else if (courant->age <= 64) {
+             tranches[3] += nb;
+         } else {
+             tranches[4] += nb;
+         }
+         courant = courant->suivant;
+     }
 // Libère toute la mémoire allouée
 void liberer_liste(pAge tete) {
     pAge courant = tete;
