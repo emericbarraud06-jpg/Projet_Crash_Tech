@@ -28,7 +28,7 @@ int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) {
     }
 
     // Tableau simple (20 années x 2 000 000 IDs) mis à 0 pour ne pas compter 2 fois le même accident
-    char *vus = calloc(20 * MAX_ID, 1); // Ici calloc ets utilisé pour ne pas compter 2 fois le même accident
+    char *vus = calloc(20 * MAX_ID, 1); // Ici calloc est utilisé pour ne pas compter 2 fois le même accident
     if (vus == NULL) {
         fclose(fichier);
         return 0;
