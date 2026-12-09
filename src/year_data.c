@@ -28,7 +28,7 @@ int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) {
     }
 
     // Tableau simple (20 années x 2 000 000 IDs) mis à 0 pour ne pas compter 2 fois le même accident
-    char *vus = calloc(20 * MAX_ID, 1);
+    char *vus = calloc(20 * MAX_ID, 1); // Ici calloc ets utilisé pour nepas compter 2 fois le même accident
     if (vus == NULL) {
         fclose(fichier);
         return 0;
@@ -50,7 +50,7 @@ int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) {
         // Colonnes : 1=annee, 2=id_accident, 3=vehicule, 4=emplacement, 5=usager, 6=gravite
         if (sscanf(ligne, "%d;%d;%31[^;];%d;%d;%d",
                    &anneeLue, &idAccident, vehicule, &emplacement, &typeUsager, &graviteLue) == 6) {
-            int idx = anneeLue - 2005;
+            int idx = anneeLue - 2005;  // Ici l'accident commence en 2005
             if (idx >= 0 && idx < 20) {
                 // On compte l'accident une seule fois
                 if (idAccident >= 0 && idAccident < MAX_ID && vus[idx * MAX_ID + idAccident] == 0) {
@@ -60,13 +60,13 @@ int charger_Donnees_annee(const char* nom_fichier, AnneeAccident* donnees) {
 
                 // Comptage selon la sévérité
                 if (graviteLue == 1) {
-                    donnees[idx].nbvictimes.indemme++;
+                    donnees[idx].nbvictimes.indemme++; // On compte le nombre de victimes indemmes
                 } else if (graviteLue == 2) {
-                    donnees[idx].nbvictimes.mort++;
+                    donnees[idx].nbvictimes.mort++; // On compte le nombre de morts
                 } else if (graviteLue == 3) {
-                    donnees[idx].nbvictimes.blessegrave++;
+                    donnees[idx].nbvictimes.blessegrave++; // On compte le nombre de victimes gravement blessées
                 } else if (graviteLue == 4) {
-                    donnees[idx].nbvictimes.blesseleger++;
+                    donnees[idx].nbvictimes.blesseleger++; // On compte le nombre de victimes légèrement blessées
                 }
             }
         }
@@ -98,7 +98,7 @@ void executer_mode_year_data(const char *chemin_fichier) {
 
     int annee = -1;
     while (annee != 0) {
-        printf("\nEntrez une annee (2005 a 2024) ou 0 pour quitter : ");
+        printf("\nEntrez une annee (2005 a 2024) ou 0 pour quitter : "); // On entre l'année à consulter
         scanf("%d", &annee);
 
         if (annee >= 2005 && annee <= 2024) {
@@ -121,7 +121,7 @@ void Pire_annee_accident(const char *chemin_fichier) {
     }
 
     int pire_idx = 0;
-    int max_accidents = tab[0].nbaccident;
+    int max_accidents = tab[0].nbaccident; // le plus grand nombre d'accidents en une année
 
     // Parcourir toutes les années pour trouver celle avec le plus d'accidents
     for (int i = 1; i < 20; i++) {
@@ -172,7 +172,7 @@ void Meilleure_annee_accident(const char *chemin_fichier) {
     // Parcourir pour trouver le minimum
     for (int i = meilleur_idx + 1; i < 20; i++) {
         if (tab[i].nbaccident > 0 && tab[i].nbaccident < min_accidents) {
-            min_accidents = tab[i].nbaccident;
+            min_accidents = tab[i].nbaccident; // le plus petit nombre d'accidents en une année
             meilleur_idx = i;
         }
     }
@@ -196,7 +196,7 @@ void Pire_annee_morts(const char *chemin_fichier) {
     }
 
     int pire_idx = 0;
-    int max_morts = tab[0].nbvictimes.mort;
+    int max_morts = tab[0].nbvictimes.mort; // le plus grand nombre de morts en une année
 
     // Parcourir toutes les années pour trouver celle avec le plus de morts
     for (int i = 1; i < 20; i++) {
@@ -228,7 +228,7 @@ void Meilleure_annee_morts(const char *chemin_fichier) {
     // Trouver la première année qui a des données (> 0 accidents) pour initialiser le minimum
     for (int i = 0; i < 20; i++) {
         if (tab[i].nbaccident > 0) {
-            min_morts = tab[i].nbvictimes.mort;
+            min_morts = tab[i].nbvictimes.mort; // le plus petit nombre de morts en une année
             meilleur_idx = i;
             break;
         }
@@ -264,13 +264,13 @@ void Pire_annee_blesses(const char *chemin_fichier) {
     }
 
     int pire_idx = 0;
-    int max_blesses = tab[0].nbvictimes.blessegrave + tab[0].nbvictimes.blesseleger;
+    int max_blesses = tab[0].nbvictimes.blessegrave + tab[0].nbvictimes.blesseleger; 
 
     // Parcourir toutes les années pour trouver celle avec le plus de blessés
     for (int i = 1; i < 20; i++) {
         int total_blesses = tab[i].nbvictimes.blessegrave + tab[i].nbvictimes.blesseleger;
         if (total_blesses > max_blesses) {
-            max_blesses = total_blesses;
+            max_blesses = total_blesses; // le plus grand nombre de blessés en une année
             pire_idx = i;
         }
     }
@@ -316,7 +316,7 @@ void Meilleure_annee_blesses(const char *chemin_fichier) {
         if (tab[i].nbaccident > 0) {
             int total_blesses = tab[i].nbvictimes.blessegrave + tab[i].nbvictimes.blesseleger;
             if (total_blesses < min_blesses) {
-                min_blesses = total_blesses;
+                min_blesses = total_blesses; // le plus petit nombre de blessés en une année
                 meilleur_idx = i;
             }
         }
