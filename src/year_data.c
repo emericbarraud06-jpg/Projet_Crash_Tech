@@ -332,3 +332,13 @@ void Meilleure_annee_blesses(const char *chemin_fichier) {
 
     nombre_de_victimes(tab[meilleur_idx]);
 }
+
+// Fonction qui regroupe tous les bonus de year_data
+void executer_bonus_year_data(const char *chemin_fichier) {
+    Pire_annee_accident(chemin_fichier);
+    Meilleure_annee_accident(chemin_fichier);
+    Pire_annee_morts(chemin_fichier);
+    Meilleure_annee_morts(chemin_fichier);
+    Pire_annee_blesses(chemin_fichier);
+    Meilleure_annee_blesses(chemin_fichier);
+}
