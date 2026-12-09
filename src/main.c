@@ -7,30 +7,30 @@
 #include "age_data.h"
 
 
-int main(int argc, char *argv[]) {  //argc c'est le npombre de mot ecrit et argv le nom du mode
+int main(int nbrmot, char *mode[]) {  //nbrmot c'est le npombre de mot ecrit par l'utilsateur et mode le nom du mode
     // 1. Vérifier qu'on a bien 2 arguments après ./crashTech 
-    if (argc != 3) {
-        printf("Erreur : il faut 2 arguments. Usage : %s <MODE> <fichier.csv>\n", argv[0]);
+    if (nbrmot != 3) {
+        printf("Erreur : il faut 2 arguments. Usage : %s <MODE> <fichier.csv>\n", mode[0]);
         return 1;
     }
 
     // 2. Vérifier que le fichier CSV existe et peut s'ouvrir 
-    FILE *fichier = fopen(argv[2], "r");
+    FILE *fichier = fopen(mode[2], "r");
     if (fichier == NULL) {
-        printf("Erreur : impossible d'ouvrir le fichier %s\n", argv[2]);
+        printf("Erreur : impossible d'ouvrir le fichier %s\n", mode[2]);
         return 1;
     }
     fclose(fichier);
 
     // 3. Lancer le bon module selon le mode choisi 
-    if (strcmp(argv[1], "CRASH_DATA") == 0) {
-        executer_mode_crash_data(argv[2]);
-    } else if (strcmp(argv[1], "YEAR_DATA") == 0) {
-        executer_mode_year_data(argv[2]);
-    } else if (strcmp(argv[1], "AGE_DATA") == 0) {
-        lancer_age_data(argv[2]);
-    } else if (strcmp(argv[1], "PLACE_DU_MORT") == 0) {
-        executer_mode_place_du_mort(argv[2]);
+    if (strcmp(mode[1], "CRASH_DATA") == 0) {
+        executer_mode_crash_data(mode[2]);
+    } else if (strcmp(mode[1], "YEAR_DATA") == 0) {
+        executer_mode_year_data(mode[2]);
+    } else if (strcmp(mode[1], "AGE_DATA") == 0) {
+        lancer_age_data(mode[2]);
+    } else if (strcmp(mode[1], "PLACE_DU_MORT") == 0) {
+        executer_mode_place_du_mort(mode[2]);
     } else {
         printf("Erreur : mode inconnu (choisir CRASH_DATA, YEAR_DATA ou AGE_DATA)\n");
         return 1;
