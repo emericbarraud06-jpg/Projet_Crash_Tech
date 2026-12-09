@@ -334,6 +334,7 @@ void Meilleure_annee_blesses(const char *chemin_fichier) {
 }
 
 // Fonction qui regroupe tous les bonus de year_data
+// Ici on veut afficher les extremums 
 void executer_bonus_year_data(const char *chemin_fichier) {
     
 int choix = -1; //on initialise
