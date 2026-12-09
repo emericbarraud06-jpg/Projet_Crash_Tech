@@ -22,10 +22,9 @@ Nombre d'accidents par année :
 
 - Pour consulter le nombre d'accidents par année, utiliser la commande ./crashTech YEAR_DATA data.csv
 - Pour consulter le nombre d'accidents sur une année spécifique, écrire une année entre 2005 et 2024
-- Si vous voulez consulter les extremums, utiliser la commande ./crashTech YEAR_BONUS data.csv
-  
-Menu YEAR_BONUS :
 
+Menu YEAR_BONUS :
+  - Si vous voulez consulter le menu YEAR_BONUS, utiliser la commande ./crashTech YEAR_BONUS data.csv
   - Pour consulter la pire année en nombre d'accidents par année, appuyer sur 1
   - Pour consulter la meilleure année en nombre d'accidents par année, appuyer sur 2
   - Pour consulter la pire année en nombre de morts par année, appuyer sur 3
@@ -49,3 +48,7 @@ Données liées à un accident :
 - Pour consulter les données liées à un accident, utiliser la commande ./crashTech CRASH_DATA data.csv
 - Pour consulter un accident spécifique, écrire une année entre 2005 et 2024 puis écrire son collision_id
 - Pour quitter, appuyer sur 'q' ou 'Q'
+
+Place du mort :
+
+- Pour consulter le nombre total de personnes décédées dans un accident, utiliser la commande ./crashTech PLACE_DU_MORT data.csv
