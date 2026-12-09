@@ -286,7 +286,7 @@ void lancer_age_data(char *nom_fichier) {
         }
 
         if (choix >= 1 && choix <= 4) {
-            afficher_pyramide(tete, filtre_genre, filtre_usager);
+            ù
         } else if (choix != 0) {
             printf("Choix invalide, veuillez recommencer.\n");
         }
