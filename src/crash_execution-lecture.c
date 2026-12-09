@@ -107,7 +107,7 @@ int texte_vers_int(const char *str) { // pour passer de caractere a chiffre (gè
     return signe * resultat;
 }
 
-pNoeud charger_avl_csv(const char *chemin_fichier) {
+pNoeud charger_avl_csv( char *chemin_fichier) {
     FILE *fichier = fopen(chemin_fichier, "r");
     if (fichier == NULL) {
         printf("Erreur d'ouverture du fichier CSV");
@@ -224,7 +224,7 @@ void executer_mode_crash_data( char *chemin_fichier) {
 
 //4.BONUS PLACE_DU_MORT
 
-void executer_mode_place_du_mort(const char *chemin_fichier) {
+void executer_mode_place_du_mort(char *chemin_fichier) {
     
     FILE *fichier = fopen(chemin_fichier, "r");
     if (fichier == NULL) {
