@@ -1,11 +1,14 @@
 # Projet_Crash_Tech
-j
+
+#Auteurs :
+
+
 Crash_Tech est un fichier qui permet de consulter les accidents entre 2005 et 2024.
 
 ## Prérequis et arborescence :
 
 Le projet nécessite un environnement Linux équipé du compilateur gcc et de l'utilitaire make.
-
+'''
 ├── Makefile
 ├── README.md
 ├── include/
@@ -23,7 +26,7 @@ Le projet nécessite un environnement Linux équipé du compilateur gcc et de l'
     ├── cy_crash_tech_small_sorted-2.csv
     ├── cy_crash_tech_big_shuffled.csv
     └── cy_crash_tech_big_sorted.csv
-    
+'''
 
 - Pour faire fonctionner le projet, utiliser le makefile avec "make" dans le terminale
 - ligne de commande à saisir : ./crashTech [MODE] fichiers/[fichier csv voulu]
