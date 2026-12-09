@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+//(A savoir : on fait du %s en lecture et pas du %d car certaine colonnes des fichiers sont vides et le %d ne peut pas les lire contrairement au %s)
 
 //TRADUCTION DES CODES NUMÉRIQUES DU CSV EN TEXTE LISIBLE
 
