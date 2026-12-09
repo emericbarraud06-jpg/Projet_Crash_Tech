@@ -76,7 +76,6 @@ pAge trouver_maillon(pAge tete, int age) {
 }
 
 // Lit le fichier CSV et construit la liste chaînée
-// Lit le fichier CSV et construit la liste chaînée
 pAge charger_donnees_age(char *nom_fichier) {
     FILE *fichier = fopen(nom_fichier, "r");
     if (fichier == NULL) {
