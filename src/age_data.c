@@ -298,7 +298,7 @@ void lancer_age_data(char *nom_fichier) {
         } else if (choix != 0) {
             printf("Choix invalide, veuillez recommencer.\n");
         }
-    }
+    
 
     liberer_liste(tete);
     printf("Memoire liberee. Au revoir !\n");
