@@ -31,7 +31,10 @@ int main(int nbrmot, char *mode[]) {  //nbrmot c'est le nombre de mot ecrit par 
         lancer_age_data(mode[2]);
     } else if (strcmp(mode[1], "PLACE_DU_MORT") == 0) {
         executer_mode_place_du_mort(mode[2]);
-    } else {
+    } else if (strcmp(mode[1], "YEAR_BONUS") == 0) {
+        executer_bonus_year_data(mode[2]);
+    }
+    else {
         printf("Erreur : mode inconnu (choisir CRASH_DATA, YEAR_DATA ou AGE_DATA)\n");
         return 1;
     }
