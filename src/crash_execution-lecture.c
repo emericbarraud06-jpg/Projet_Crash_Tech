@@ -6,7 +6,7 @@
 
 //TRADUCTION DES CODES NUMÉRIQUES DU CSV EN TEXTE LISIBLE
 
-const char *libelle_motif_trajet(int motif) {
+const char *libelle_motif_trajet(int motif) {  //Fonction lecture du motif du trajet
     switch (motif) {
         case 1:  return "Domicile - travail";
         case 2:  return "Domicile - école";
@@ -14,14 +14,14 @@ const char *libelle_motif_trajet(int motif) {
         case 4:  return "Déplacement professionnel";
         case 5:  return "Loisirs";
         default:
-            if (motif >= 6) {
+            if (motif >= 6) {       //Normalement on a que 5 colonnes d'infos
                 return "Autres";
             }
             return "Non renseigné";
     }
 }
 
-const char *libelle_type_usager(int type) {
+const char *libelle_type_usager(int type) { //F
     switch (type) {
         case 1:  return "Conducteur";
         case 2:  return "Passager";
