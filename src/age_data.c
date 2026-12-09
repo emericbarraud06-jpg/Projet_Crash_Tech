@@ -275,18 +275,26 @@ void lancer_age_data(char *nom_fichier) {
         int filtre_genre = 0;
         int filtre_usager = 0;
 
-        if (choix == 2 || choix == 4) {
-            printf("Quel type d'usager ? (1: Conducteur, 2: Passager, 3: Pieton) : ");
-            scanf("%d", &filtre_usager);
-        }
+         if (choix == 2 || choix == 4) {
+             printf("Quel type d'usager ? (1: Conducteur, 2: Passager, 3: Pieton) : ");
+             scanf("%d", &filtre_usager);
+         }
 
-        if (choix == 3 || choix == 4) {
-            printf("Quel genre ? (1: Homme, 2: Femme) : ");
-            scanf("%d", &filtre_genre);
-        }
+          if (choix == 3 || choix == 4) {
+             printf("Quel genre ? (1: Homme, 2: Femme) : ");
+             scanf("%d", &filtre_genre);
+         }
 
-        if (choix >= 1 && choix <= 4) {
-            ù
+         if (choix >= 1 && choix <= 4) {
+             int mode_affichage = 1;
+             printf("Mode d'affichage ? (1: Age par age, 2: Par tranches d'age) : ");
+             scanf("%d", &mode_affichage);
+
+            if (mode_affichage == 2) {
+               afficher_par_tranches(tete, filtre_genre, filtre_usager);
+             } else {
+                 afficher_pyramide(tete, filtre_genre, filtre_usager);
+             }
         } else if (choix != 0) {
             printf("Choix invalide, veuillez recommencer.\n");
         }
