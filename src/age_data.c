@@ -199,6 +199,10 @@ void afficher_par_tranches(pAge tete, int filtre_genre, int filtre_usager) {
         total_personnes = total_personnes + obtenir_compte_filtre(courant, filtre_genre, filtre_usager);
         courant = courant->suivant;
    }
+     if (total_personnes == 0) {
+         printf("\nAucune personne trouvee pour ces criteres.\n");
+         return;
+    }
 
 // Libère toute la mémoire allouée
 void liberer_liste(pAge tete) {
