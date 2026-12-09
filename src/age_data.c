@@ -371,5 +371,5 @@ void lancer_age_data(char *nom_fichier) {
     }
 
     liberer_liste(tete);
-    printf("Memoire liberee. Au revoir !\n");
+    printf("Memoire liberee.\n");
 }
