@@ -26,7 +26,7 @@ typedef struct NoeudAccident {
 } NoeudAccident, *pNoeud;
 
 // Fonctions de crash_data.c utilisées dans crash_execution-lecture.c 
-pNoeud ajouter_donnee_accident(pNoeud racine, unsigned long long cle, const char *vehicule_id, int motif_trajet, int type_usager, int genre, int age, int gravite);
+pNoeud ajouter_donnee_accident(pNoeud racine, unsigned long long cle, char *vehicule_id, int motif_trajet, int type_usager, int genre, int age, int gravite);
 
 pNoeud rechercher_accident(pNoeud n, unsigned long long cle);
 
@@ -34,9 +34,9 @@ void liberer_avl(pNoeud racine);
 
 int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes);
 
-unsigned long long construire_cle(const char *annee_str, const char *collision_id_str);
+unsigned long long construire_cle(char *annee_str, char *collision_id_str);
 
 // Point d'entrée appelé par main.c 
-void executer_mode_crash_data(const char *chemin_fichier);
+void executer_mode_crash_data(char *chemin_fichier);
 
-void executer_mode_place_du_mort(const char *chemin_fichier);
+void executer_mode_place_du_mort(char *chemin_fichier);
