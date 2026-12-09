@@ -14,7 +14,7 @@
 Le projet nécessite un environnement **Linux** équipé du compilateur `gcc` et de l'utilitaire `make`.
 
 ```text
-.
+
 ├── Makefile
 ├── README.md
 ├── Rapport_Projet_SUPMECA_C.pdf
