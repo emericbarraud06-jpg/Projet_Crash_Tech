@@ -272,7 +272,7 @@ void executer_mode_place_du_mort(char *chemin_fichier) {
         
         printf("Nombre total de personnes décédées     : %lu \n", total_decedes);
         printf("Décédées à la place passager avant     : %lu \n", decedes_place_avant);
-        printf("Pourcentage à la place du mort         : %f % \n", pourcentage);
+        printf("Pourcentage à la place du mort         : %.2f %%\n", pourcentage);   // c'est comme cela qu'on écrit un pourcentage
     }
     printf("\n\n");
 }
