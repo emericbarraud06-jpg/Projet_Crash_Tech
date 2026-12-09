@@ -29,4 +29,4 @@ void executer_mode_year_data(char *chemin_fichier);
 //Prototype bonus
 
 // Fonction qui regroupe tous les bonus de year_data
-void executer_bonus_year_data(const char *chemin_fichier);
+void executer_bonus_year_data(char *chemin_fichier);
