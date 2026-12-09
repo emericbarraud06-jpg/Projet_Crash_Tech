@@ -278,8 +278,6 @@ void lancer_age_data(char *nom_fichier) {
         int filtre_usager = 0;
 
          if (choix == 2 || choix == 4) {
-             printf("Quel type d'usager ? (1: Conducteur, 2: Passager, 3: Pieton) : ");
-             scanf("%d", &filtre_usager);
              do{
                  printf("Veuillez introduire un mode correct (1: Conducteur, 2: Passager, 3: Pieton) : ");
                  scanf("%d", &filtre_usager);
@@ -287,8 +285,6 @@ void lancer_age_data(char *nom_fichier) {
          }
 
           if (choix == 3 || choix == 4) {
-             printf("Quel genre ? (1: Homme, 2: Femme) : ");
-             scanf("%d", &filtre_genre);
              do{
                  printf("Veuillez introduire un mode correct (1: Homme, 2: Femme) : ");
                  scanf("%d", &filtre_genre);
@@ -297,9 +293,6 @@ void lancer_age_data(char *nom_fichier) {
 
          if (choix >= 1 && choix <= 4) {
              int mode_affichage = -1;
-             printf("Mode d'affichage ? (1: Age par age, 2: Par tranches d'age) : ");
-             scanf("%d", &mode_affichage);
-
              do{
                   printf("Mettre un mode d'affichage valide (1: Age par age, 2: Par tranches d'age) : ");
                   scanf("%d", &mode_affichage);
