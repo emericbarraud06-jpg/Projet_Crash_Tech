@@ -1,9 +1,9 @@
 # Projet_Crash_Tech
 
 ## Auteurs :
-FLAMMANT Manon 'AGE-DATA'
-...     Chloé  'YEAR_DATA' ET 'YEAR_BONUS'
-BARRAUD Emeric 'CRASH_DATA'
+**FLAMMANT Manon** 'AGE-DATA'
+**...     Chloé**  'YEAR_DATA' ET 'YEAR_BONUS'
+**BARRAUD Emeric** 'CRASH_DATA'
 
 
 Crash_Tech est un fichier qui permet de consulter les accidents entre 2005 et 2024.
