@@ -23,6 +23,10 @@ pAge creer_maillon(int age) {
     nouveau->nb_femmes_passageres = 0;
     nouveau->nb_femmes_pietonnes = 0;
 
+    nouveau->morts_conducteurs = 0;
+    nouveau->morts_passagers = 0;
+    nouveau->morts_pietons = 0;
+
     nouveau->suivant = NULL;
     return nouveau;
 }
@@ -255,6 +259,30 @@ void liberer_liste(pAge tete) {
         courant = courant->suivant;
         free(a_supprimer);
     }
+}
+
+void afficher_morts_par_age(pAge tete, int age_recherche) {
+    pAge m = trouver_maillon(tete, age_recherche);
+
+    if (m == NULL) {
+        printf("\nAucune donnee trouvee pour l'age %d ans.\n", age_recherche);
+        return;
+    }
+
+    int morts_cond_pass = m->morts_conducteurs + m->morts_passagers;
+    int total_morts = morts_cond_pass + m->morts_pietons;
+
+    if (total_morts == 0) {
+        printf("\nAucun deces enregistre a l'age de %d ans.\n", age_recherche);
+        return;
+    }
+
+    float pct_cond_pass = ((float)morts_cond_pass / (float)total_morts) * 100.0f;
+    float pct_pietons = ((float)m->morts_pietons / (float)total_morts) * 100.0f;
+
+    printf("\n REPARTITION DES DECES A %d ANS (Total : %d morts) \n", age_recherche, total_morts);
+    printf("Conducteurs / Passagers : %f % (%d morts : %d cond., %d pass.)\n", pct_cond_pass, morts_cond_pass, m->morts_conducteurs, m->morts_passagers);
+    printf("Pietons                 : %f % (%d morts)\n", pct_pietons, m->morts_pietons);
 }
 
 // Menu principal du mode AGE_DATA
