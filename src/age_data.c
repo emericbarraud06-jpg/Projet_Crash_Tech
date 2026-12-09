@@ -295,7 +295,7 @@ void afficher_morts_par_age(pAge tete, int age_recherche) {
 }
 
 // Menu principal du mode AGE_DATA
-void lancer_age_data(const char *nom_fichier) {
+void lancer_age_data(char *nom_fichier) {
     printf("Chargement des donnees en cours...\n");
     pAge tete = charger_donnees_age(nom_fichier);
     printf("Chargement termine !\n");
