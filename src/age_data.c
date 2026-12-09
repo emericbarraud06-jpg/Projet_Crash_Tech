@@ -189,7 +189,21 @@ void afficher_pyramide(pAge tete, int filtre_genre, int filtre_usager) {
         courant = courant->suivant;
     }
 }
+ printf("\n--- REPARTITION PAR TRANCHES D'AGE (Total : %d personnes) ---\n", total_personnes);
+     printf("Tranche d'age              | Pourcentage | Graphique\n");
+     printf("---------------------------+-------------+----------------------------------\n");
 
+     for (int i = 0; i < 5; i++) {
+         float pourcentage = ((float)tranches[i] / (float)total_personnes) * 100.0;
+         printf("%s |   %5.2f %%   | ", noms_tranches[i], pourcentage);
+
+         int nb_diese = (int)(pourcentage / 2);
+         for (int j = 0; j < nb_diese; j++) {
+             printf("#");
+         }
+         printf(" (%d)\n", tranches[i]);
+     }
+ }
 
 // BONUS : Affiche la pyramide des âges regroupée par tranches d'âge
 void afficher_par_tranches(pAge tete, int filtre_genre, int filtre_usager) {
