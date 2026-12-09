@@ -97,6 +97,12 @@ pAge charger_donnees_age(char *nom_fichier) {
     char id_accident[32];
     char id_vehicule[32];
 
+    if (cols[5][0] == '2' && cols[5][1] == '\0') {
+            if (type_usager == 1) maillon->morts_conducteurs++;
+            else if (type_usager == 2) maillon->morts_passagers++;
+            else if (type_usager == 3) maillon->morts_pietons++;
+        }
+
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
         int nb_lus = sscanf(ligne, "%d;%31[^;];%31[^;];%d;%d;%d;%d;%d;%d",
                             &annee, id_accident, id_vehicule, &emplacement,
@@ -298,6 +304,7 @@ void lancer_age_data(char *nom_fichier) {
         printf("2. Filtrer par type d'usager (Conducteur / Passager / Pieton)\n");
         printf("3. Filtrer par genre (Homme / Femme)\n");
         printf("4. Filtrer par genre ET type d'usager (ex: femmes pietonnes)\n");
+        printf("5. Pourcentage de morts par age (Conducteur/Passager vs Pieton)\n");
         printf("0. Quitter le programme\n");
         printf("Votre choix : ");
         scanf("%d", &choix);
@@ -331,6 +338,14 @@ void lancer_age_data(char *nom_fichier) {
              } else if(mode_affichage == 1){
                  afficher_pyramide(tete, filtre_genre, filtre_usager);
              }
+        } else if (choix == 5) {
+            printf("Entrez un age (entre 0 et 120) : ");
+            int age_saisi = lire_entier_securise();
+            if (age_saisi >= 0 && age_saisi <= 120) {
+                afficher_morts_par_age(tete, age_saisi);
+            } else {
+                printf("Age invalide.\n");
+            }
         } else if (choix != 0) {
             printf("Choix invalide, veuillez recommencer.\n");
         }
