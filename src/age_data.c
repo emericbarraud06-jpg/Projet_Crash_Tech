@@ -288,15 +288,21 @@ void lancer_age_data(char *nom_fichier) {
          }
 
          if (choix >= 1 && choix <= 4) {
-             int mode_affichage = 1;
+             int mode_affichage = -1;
              printf("Mode d'affichage ? (1: Age par age, 2: Par tranches d'age) : ");
              scanf("%d", &mode_affichage);
 
-            if (mode_affichage == 2) {
+             do{
+                  printf("Mettre un mode d'affichage valide (1: Age par age, 2: Par tranches d'age) : ");
+                  scanf("%d", &mode_affichage);
+             }while(mode_affichage != 1 && mode_affichage !=2);
+             
+             if (mode_affichage == 2) {
                afficher_par_tranches(tete, filtre_genre, filtre_usager);
-             } else {
+             } else if(mode_affichage == 1){
                  afficher_pyramide(tete, filtre_genre, filtre_usager);
-             }
+             }else{
+                printf("
         } else if (choix != 0) {
             printf("Choix invalide, veuillez recommencer.\n");
         }
