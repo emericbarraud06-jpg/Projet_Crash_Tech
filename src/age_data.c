@@ -265,7 +265,7 @@ void lancer_age_data(char *nom_fichier) {
 
     int choix = -1;
     while (choix != 0) {
-        printf("\n================ MENU AGE_DATA ================\n");
+        printf("\n ----- MENU AGE_DATA -----\n");
         printf("1. Afficher la pyramide globale (tout le monde)\n");
         printf("2. Filtrer par type d'usager (Conducteur / Passager / Pieton)\n");
         printf("3. Filtrer par genre (Homme / Femme)\n");
