@@ -180,25 +180,30 @@ void executer_mode_crash_data(const char *chemin_fichier) {
     char saisie_annee[32];
     char saisie_id[32];
 
+    char saisie_annee[32];
+    char saisie_id[32];
+
     while (1) {
-        printf("\nEntrez l'année de l'accident (ou 'q' pour quitter) : ");
-        if (fgets(saisie_annee, sizeof(saisie_annee), stdin) == NULL) {
-            break;
-        }
-        // Supprime le retour à la ligne '\n' laissé par la touche Entrée 
-        saisie_annee[strcspn(saisie_annee, "\r\n")] = '\0';
+        printf("\nEntrez l'annee de l'accident (entre 2005 et 2024) ou 0 pour quitter : ");
+        scanf("%31s", saisie_annee);
 
-        if (strcmp(saisie_annee, "q") == 0 || strcmp(saisie_annee, "Q") == 0) {
+        // Si l'utilisateur tape 0, on quitte la boucle 
+        if (strcmp(saisie_annee, "0") == 0) {
             break;
         }
 
+        // On convertit en nombre et on vérifie que c'est bien entre 2005 et 2024 
+        int annee = texte_vers_int(saisie_annee);
+        while(annee < 2005 || annee > 2024){
+              printf("Annee invalide ! Veuillez entrer une annee entre 2005 et 2024.\n");
+              scanf("%31s", saisie_annee);
+              int annee = texte_vers_int(saisie_annee);
+        }
+          
+        // L'année est bonne : on lit l'identifiant et on lance la recherche 
         printf("Entrez l'identifiant de l'accident (collision_id, ex: 00000001) : ");
-        if (fgets(saisie_id, sizeof(saisie_id), stdin) == NULL) {
-            break;
-        }
-        if ((saisie_annee[0] == 'q' || saisie_annee[0] == 'Q') && (saisie_annee[1] == '\n' || saisie_annee[1] == '\0')) { // Pour quitter le programme (deuxieme paranthese car ca slash n quand on rentre)    
-            break;
-        }
+        scanf("%31s", saisie_id);
+
         unsigned long long cle_recherchee = construire_cle(saisie_annee, saisie_id);
         pNoeud resultat = rechercher_accident(racine, cle_recherchee);
         afficher_accident(resultat);
