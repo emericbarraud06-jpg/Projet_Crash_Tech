@@ -12,11 +12,11 @@ pNoeud rotationgauche(pNoeud n) {
     int anc_a = n->equilibre;      // Sauvegarde de l'ancien équilibre de n
     int anc_p = pivot->equilibre;  // Sauvegarde de l'ancien équilibre du pivot
 
-    /* Réorganisation des pointeurs */
+    // Réorganisation des pointeurs 
     n->droite = pivot->gauche;
     pivot->gauche = n;
 
-    /* Mise à jour mathématique des facteurs d'équilibre */
+    // Mise à jour mathématique des facteurs d'équilibre 
     n->equilibre = anc_a - 1;
     if (anc_p > 0) {
         n->equilibre = n->equilibre - anc_p;
@@ -36,11 +36,10 @@ pNoeud rotationdroite(pNoeud n) {
     int anc_a = n->equilibre;
     int anc_p = pivot->equilibre;
 
-    /* Réorganisation des pointeurs */
     n->gauche = pivot->droite;
     pivot->droite = n;
 
-    /* Mise à jour mathématique des facteurs d'équilibre */
+    // Maj des facteurs d'équilibre 
     n->equilibre = anc_a + 1;
     if (anc_p < 0) {
         n->equilibre = n->equilibre - anc_p;
@@ -73,14 +72,14 @@ pNoeud equilibreAVL(pNoeud n) {
         return NULL;
     }
     if (n->equilibre >= 2) {
-        /* Trop lourd à droite : rotation simple si le fils droit penche à droite, double sinon */
+        // Trop lourd à droite : rotation simple si le fils droit penche à droite, double sinon 
         if (n->droite != NULL && n->droite->equilibre >= 0) {
             return rotationgauche(n);
         } else {
             return doublerotationgauche(n);
         }
     } else if (n->equilibre <= -2) {
-        /* Trop lourd à gauche : rotation simple si le fils gauche penche à gauche, double sinon */
+        // Trop lourd à gauche : rotation simple si le fils gauche penche à gauche, double sinon 
         if (n->gauche != NULL && n->gauche->equilibre <= 0) {
             return rotationdroite(n);
         } else {
@@ -244,7 +243,7 @@ void liberer_vehicules(Vehicule *tete) { // liberation chaine vehicule
     }
 }
 
-void liberer_avl(pNoeud racine) { // liberation avl (parcours postfixe : gauche, droite, puis racine)
+void liberer_avl(pNoeud racine) { // liberation AVL (parcours postfixe : gauche, droite, puis racine)
     if (racine == NULL) {
         return;
     }
