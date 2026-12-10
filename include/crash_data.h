@@ -1,5 +1,3 @@
-#define CRASH_DATA_H
-
 #define AGE 255
 
 typedef struct Victime {
