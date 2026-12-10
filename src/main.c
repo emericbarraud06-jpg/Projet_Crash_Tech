@@ -7,7 +7,7 @@
 #include "age_data.h"
 
 
-int main(int nbrmot, char *mode[]) {  //nbrmot correspond le nombre de mot ecrit par l'utilsateur et mode le nom du mode, c'est une convention en C que ces infos soient extraites du terminal
+int main(int nbrmot, char *mode[]) {  // nbrmot correspond le nombre de mot ecrit par l'utilsateur et mode le nom du mode, c'est une convention en C que ces infos soient extraites du terminal
     // Vérifier qu'on a bien 2 arguments après ./crashTech 
     if (nbrmot != 3) {
         printf("Erreur : il faut 2 arguments. Usage : %s <MODE> <fichier.csv>\n", mode[0]);
