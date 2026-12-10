@@ -7,14 +7,14 @@
 #include "age_data.h"
 
 
-int main(int nbrmot, char *mode[]) {  //nbrmot c'est le nombre de mot ecrit par l'utilsateur et mode le nom du mode, c'es tune convention en C que ces infos soient extraites du terminal
-    // 1. Vérifier qu'on a bien 2 arguments après ./crashTech 
+int main(int nbrmot, char *mode[]) {  //nbrmot correspond le nombre de mot ecrit par l'utilsateur et mode le nom du mode, c'est une convention en C que ces infos soient extraites du terminal
+    // Vérifier qu'on a bien 2 arguments après ./crashTech 
     if (nbrmot != 3) {
         printf("Erreur : il faut 2 arguments. Usage : %s <MODE> <fichier.csv>\n", mode[0]);
         return 1;
     }
 
-    // 2. Vérifier que le fichier CSV existe et peut s'ouvrir 
+    // Vérifier que le fichier CSV existe et peut s'ouvrir 
     FILE *fichier = fopen(mode[2], "r");
     if (fichier == NULL) {
         printf("Erreur : impossible d'ouvrir le fichier %s\n", mode[2]);
@@ -22,7 +22,7 @@ int main(int nbrmot, char *mode[]) {  //nbrmot c'est le nombre de mot ecrit par 
     }
     fclose(fichier);
 
-    // 3. Lancer le bon module selon le mode choisi 
+    // Lancer le bon module selon le mode choisi 
     if (strcmp(mode[1], "CRASH_DATA") == 0) {
         executer_mode_crash_data(mode[2]);
     } else if (strcmp(mode[1], "YEAR_DATA") == 0) {
@@ -35,7 +35,7 @@ int main(int nbrmot, char *mode[]) {  //nbrmot c'est le nombre de mot ecrit par 
         executer_bonus_year_data(mode[2]);
     }
     else {
-        printf("Erreur : mode inconnu (choisir CRASH_DATA, YEAR_DATA ou AGE_DATA)\n");
+        printf("Erreur : mode inconnu (choisir CRASH_DATA, YEAR_DATA, AGE_DATA, YEAR_BONUS ou PLACE_DU_MORT) \n");
         return 1;
     }
 
