@@ -50,7 +50,7 @@ const char *libelle_gravite(int gravite) { //Fonction lecture de la gravité des
 }
 
 
-//2. AFFICHAGE D'UN ACCIDENT ET LECTURE DU FICHIER CSV
+// AFFICHAGE D'UN ACCIDENT ET LECTURE DU FICHIER CSV
 
 void afficher_accident(pNoeud accident) { 
     if (accident == NULL) {   //Si aucun accident trouvé
@@ -62,14 +62,14 @@ void afficher_accident(pNoeud accident) {
 
     // Parcours de tous les véhicules et victime de l'accident avec double boucle while 
     Vehicule *veh = accident->vehicules;
-    while (veh != NULL) {                                         //boucle externe-> parcourt la liste de vehicule de l'accident
+    while (veh != NULL) {                                         //boucle externe parcourt la liste de vehicule de l'accident
         printf("\nVéhicule [%s] | Motif de trajet : %s\n", veh->vehicule_id, libelle_motif_trajet(veh->motif_trajet));
 
         // Parcours de toutes les victimes de ce véhicule 
         Victime *vic = veh->victimes;
         int num_victime = 1;
         
-        while (vic != NULL) {                                     //boucle interne-> parcourt les victimes de ce vehicule
+        while (vic != NULL) {                                     //boucle interne parcourt les victimes de ce vehicule
             printf("  - Victime %d (%s) : ", num_victime++, libelle_type_usager(vic->type_usager));
             if (vic->age == AGE) {
                 printf("Âge inconnu");
@@ -85,7 +85,7 @@ void afficher_accident(pNoeud accident) {
     printf("--------------------------------\n");
 }
 
-int texte_vers_int(char *str) { // pour passer de caractere a chiffre (gère aussi le '-')
+int texte_vers_int(char *str) { // pour passer de caractere a chiffre (gère aussi le - )
     int resultat = 0;
     int signe = 1; //mémorise si le nombre est positive ou négative
     int i = 0;
@@ -115,7 +115,7 @@ pNoeud charger_avl_csv( char *chemin_fichier) {
     }
 
     char ligne[512];
-    // Lecture et vérification de la première ligne (l'en-tête des colonnes)
+    // Lecture et vérification de la première ligne (en-tête)
     if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
         fprintf(stderr, "Erreur : le fichier CSV est vide.\n");
         fclose(fichier);
@@ -131,12 +131,13 @@ pNoeud charger_avl_csv( char *chemin_fichier) {
 
         // Ignore les éventuelles lignes vides
         if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
-            continue;   // coninue c'est comme break mais on sort pas du while juste on passe à l'iteration suivante 
+            continue;   // coninue c'est comme break mais on sort pas du while, juste on passe à l'iteration suivante 
         }
 
         // Découpe la ligne en 9 morceaux grâce aux points-virgules
         if (decouper_colonnes(ligne, colonnes, 9) < 9) {
-            fprintf(stderr, "Erreur : format invalide à la ligne %d.\n", numero_ligne);
+            fprintf(stderr, "Erreur : format invalide à la ligne %d.\n", numero_ligne); // stderr = sortie d'erreur sur le terminal
+            liberer_avl(racine);
             fclose(fichier);
             exit(EXIT_FAILURE);
         }
@@ -171,14 +172,14 @@ pNoeud charger_avl_csv( char *chemin_fichier) {
 }
 
 
-//3. MENU INTERACTIF DU MODE CRASH_DATA
+// MENU INTERACTIF DU MODE CRASH_DATA
 
 void executer_mode_crash_data( char *chemin_fichier) {
     printf("Chargement des données d'accidents dans l'AVL...\n");
     pNoeud racine = charger_avl_csv(chemin_fichier);
     printf("Chargement terminé.\n");
 
-    char saisie_annee[32];
+    char saisie_annee[32];  // On prend large pour etre sur de ne pas dépasser
     char saisie_id[32];
 
     while (1) {     //Fait le programme en continue car 1 est toujours vrai
@@ -197,9 +198,9 @@ void executer_mode_crash_data( char *chemin_fichier) {
             scanf("%31s", saisie_annee);
 
             if (strcmp(saisie_annee, "0") == 0) {
-                break; // Permet de quitter même après une erreur de saisie
+                break; // Permet de quitter
             }
-            annee = texte_vers_int(saisie_annee); // SANS "int" devant !
+            annee = texte_vers_int(saisie_annee); 
         }
 
         // Si l'utilisateur a tapé 0 dans le petit while, on sort aussi du grand while
@@ -219,7 +220,7 @@ void executer_mode_crash_data( char *chemin_fichier) {
     liberer_avl(racine);
 }
 
-//4.BONUS PLACE_DU_MORT
+// BONUS PLACE_DU_MORT
 
 void executer_mode_place_du_mort(char *chemin_fichier) {
     
@@ -229,7 +230,7 @@ void executer_mode_place_du_mort(char *chemin_fichier) {
         return;
     }
 
-    char ligne[512];
+    char ligne[512]; // Pour accueillir tout les caracteres d'une ligne (en moyenne 30) donc on est large (se fait reset a chaque changement de ligne)
     
     // Ignorer la ligne d'en-tête et vérifie que la premiere ligne ne soit pas vide ( et donc le tableau vide)
     if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
