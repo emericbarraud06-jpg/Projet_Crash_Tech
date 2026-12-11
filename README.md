@@ -57,6 +57,10 @@ Ligne de commande à saisir avec les fichiers csv dans le dossiers 'fichiers' :
 ```bash
 ./crashTech [MODE] fichiers/[fichier_csv_voulu]
 ```
+Sinon si fichiers séparés :
+
+```bash
+./crashTech [MODE] [fichier_csv_voulu]
 
 ### Modes disponibles
 * `CRASH_DATA`
