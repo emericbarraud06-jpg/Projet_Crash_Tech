@@ -364,7 +364,11 @@ int choix = -1; //on initialise
         printf("7. Tout afficher d'un coup\n");
         printf("0. Quitter\n");
         printf("Votre choix : ");
-        scanf("%d", &choix);
+        
+        if (scanf("%d", &choix) != 1) {
+            scanf("%*s");
+            choix = -1;
+        }
 
         if (choix == 1) {
             Pire_annee_accident(chemin_fichier);
