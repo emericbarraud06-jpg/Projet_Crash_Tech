@@ -109,7 +109,11 @@ void executer_mode_year_data(char *chemin_fichier) {
     int annee = -1;
     while (annee != 0) {
         printf("\nEntrez une annee (2005 a 2024) ou 0 pour quitter : "); // On entre l'année à consulter
-        scanf("%d", &annee);
+
+        if (scanf("%d", &annee) != 1) {
+            scanf("%*s");
+            annee = -1;
+        }
 
         if (annee >= 2005 && annee <= 2024) {
             nombre_de_victimes(tab[annee - 2005]);
