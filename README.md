@@ -52,7 +52,7 @@ make clean
 
 ## Exécution
 
-Première ligne à saisir :
+Pour acceder au menu :
 
 ```bash
 ./crashTech
