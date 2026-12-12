@@ -355,7 +355,7 @@ void lancer_age_data(char *nom_fichier) {
             do {
                 printf("Quel mode d'affichage ? (1: Age par age, 2: Par tranches d'age) : ");
                 if (scanf("%d", &mode_affichage) != 1) {
-                    scanf("%*s");
+                    scanf("%*s"); // Ignore le mot invalide saisi
                     mode_affichage = -1;
                 }
             } while (mode_affichage != 1 && mode_affichage != 2);
