@@ -53,22 +53,18 @@ make clean
 
 ## Exécution
 
-Pour acceder au menu :
+Le programme prend obligatoirement 2 arguments en ligne de commande (`<MODE>` et `<fichier.csv`). Lancer `./crashTech` sans arguments affiche le bandeau d'aide des commandes disponibles.
+
+Ligne de commande à saisir avec les fichiers CSV dans le dossiers `fichiers/` :
 
 ```bash
-./crashTech
+./crashTech <MODE> fichiers/<fichier_csv_voulu>
 ```
 
-Ligne de commande à saisir avec les fichiers csv dans le dossiers 'fichiers' :
+Ou directement avec le chemin du fichier CSV s'il se trouve à la racine :
 
 ```bash
-./crashTech [MODE] fichiers/[fichier_csv_voulu]
-```
-
-Sinon si fichiers séparés :
-
-```bash
-./crashTech [MODE] [fichier_csv_voulu]
+./crashTech <MODE> <fichier_csv_voulu>
 ```
 
 ### Modes disponibles
@@ -89,12 +85,12 @@ Sinon si fichiers séparés :
 ## Guide d'utilisation
 
 ### Nombre d'accidents par année (`YEAR_DATA`)
-* Lancer le mode avec la commande : `./crashTech YEAR_DATA fichiers/[fichier_voulu]`
+* Lancer le mode avec la commande : `./crashTech YEAR_DATA fichiers/<fichier_voulu>`
 * Pour consulter le nombre d'accidents sur une année spécifique, écrire une année entre **2005** et **2024**.
 * Appuyer sur **0** pour quitter.
 
 ### Statistiques annuelles avancées (`YEAR_BONUS`)
-* Lancer le mode avec la commande : `./crashTech YEAR_BONUS fichiers/[fichier_voulu]`
+* Lancer le mode avec la commande : `./crashTech YEAR_BONUS fichiers/<fichier_voulu>`
 * Appuyer sur **1** pour consulter la pire année en nombre d'accidents.
 * Appuyer sur **2** pour consulter la meilleure année en nombre d'accidents.
 * Appuyer sur **3** pour consulter la pire année en nombre de morts.
@@ -105,7 +101,7 @@ Sinon si fichiers séparés :
 * Appuyer sur **0** pour quitter.
 
 ### Pyramide des âges (`AGE_DATA`)
-* Lancer le mode avec la commande : `./crashTech AGE_DATA fichiers/[fichier_voulu]`
+* Lancer le mode avec la commande : `./crashTech AGE_DATA fichiers/<fichier_voulu>`
 * Appuyer sur **1** pour afficher la pyramide globale.
 * Appuyer sur **2** pour afficher la pyramide par type d'usager, puis appuyer sur **1** pour le conducteur, **2** pour le passager ou **3** pour le piéton.
 * Appuyer sur **3** pour afficher la pyramide par genre, puis appuyer sur **1** pour homme ou **2** pour femme.
@@ -113,11 +109,13 @@ Sinon si fichiers séparés :
 * Appuyer sur **5** pour afficher le pourcentage de mort par age(conducteur/passager vs pieton).
 * Appuyer sur **0** pour quitter.
 
+* Pour les choix 1 à 4, sélectionner ensuite le mode d'affichage : 1 pour l'affichage âge par âge ou 2 pour le regroupement par tranches d'âge (Mineurs, Jeunes, Adultes, Seniors, Aînés).
+
 ### Données détaillées d'un accident (`CRASH_DATA`)
-* Lancer le mode avec la commande : `./crashTech CRASH_DATA fichiers/[fichier_voulu]`
+* Lancer le mode avec la commande : `./crashTech CRASH_DATA fichiers/<fichier_voulu>`
 * Pour consulter un accident spécifique, écrire une année entre **2005** et **2024**, puis écrire son `collision_id`.
 * Saisir **0** à l'invite de l'année pour quitter.
 
 ### Mortalité à la place passager avant (`PLACE_DU_MORT`)
-* Lancer le mode avec la commande : `./crashTech PLACE_DU_MORT fichiers/[fichier_voulu]`
+* Lancer le mode avec la commande : `./crashTech PLACE_DU_MORT fichiers/<fichier_voulu>`
 * Affiche directement le nombre et le pourcentage de passagers décédés à la place avant droite (« place du mort ») parmi l'ensemble des personnes décédées.
