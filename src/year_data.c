@@ -52,11 +52,11 @@ int charger_Donnees_annee(char* nom_fichier, AnneeAccident* donnees) {
         }
 
         // Colonnes : 0=annee, 1=id_accident, 2=vehicule, 3=emplacement, 4=usager, 5=gravite
-        if (decouper_colonnes(ligne, colonnes, 9) < 6) {
-            continue;
+        if (decouper_colonnes(ligne, colonnes, 9) < 6) { // Decoupe les infos de la ligne et range les infos dans colonnes[]
+            continue;     // Interompt la ligne en cours si elle a un probleme (moins que les 6 colonnes )
         }
 
-        //Renvoi a la fonction de crash data pour convertir les données qu'on lit en char pour les transferés en int afin de comparer ce que l'on trouve(Emeric)
+        //Renvoi a la fonction de crash data pour convertir les données qu'on a recupérer precedemment en char pour les transformer en int 
         int anneeLue = texte_vers_int(colonnes[0]);
         int idAccident = texte_vers_int(colonnes[1]);
         int graviteLue = texte_vers_int(colonnes[5]);
