@@ -378,7 +378,8 @@ void lancer_age_data(char *nom_fichier) {
             printf("Choix invalide, veuillez recommencer.\n");
         }
     }
-
+    
+    // Libération complète de la liste chaînée avant de quitter 
     liberer_liste(tete);
     printf("Memoire liberee.\n");
 }
