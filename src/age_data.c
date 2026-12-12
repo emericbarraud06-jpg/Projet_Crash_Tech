@@ -96,7 +96,7 @@ pAge charger_donnees_age(char *nom_fichier) {
         exit(1);
     }
 
-    char *colonnes[9];
+    char *colonnes[9]; // Tableau de pointeurs vers les 9 colonnes d'une ligne CSV
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
         if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
