@@ -90,9 +90,9 @@ pNoeud equilibreAVL(pNoeud n) {
 }
 
 
-// CRÉATION DES MAILLONS EN MÉMOIRE (Victime, Véhicule, Nœud AVL)
+// CRÉATION DES MAILLONS EN MÉMOIRE (Victime, Véhicule, AVL)
 
-Victime *creer_victime(int type_usager, int genre, int age, int gravite) { // definition de la chaine victime
+Victime *creer_victime(int type_usager, int genre, int age, int gravite) { // definition de la chaine des victimes du vehicule (2eme chaine)
     Victime *v = malloc(sizeof(Victime));
     if (v == NULL) {
         exit(1);
@@ -105,7 +105,7 @@ Victime *creer_victime(int type_usager, int genre, int age, int gravite) { // de
     return v;
 }
 
-Vehicule *creer_vehicule(char *vehicule_id, int motif_trajet) { //definition chaine vehicule
+Vehicule *creer_vehicule(char *vehicule_id, int motif_trajet) { //definition chaine des vehicules de l'accident (1ere chaien)
     Vehicule *veh = malloc(sizeof(Vehicule));
     if (veh == NULL) {
         exit(1);
@@ -119,18 +119,18 @@ Vehicule *creer_vehicule(char *vehicule_id, int motif_trajet) { //definition cha
     veh->vehicule_id[i] = '\0';
 
     veh->motif_trajet = motif_trajet;
-    veh->victimes = NULL;
+    veh->victimes = NULL; //Future chaine victimes
     veh->suivant = NULL;
     return veh;
 }
 
-pNoeud creer_noeud_accident(unsigned long long cle) { // definition de l'AVL noeud
+pNoeud creer_noeud_accident(unsigned long long cle) { // definition de l'AVL noeud accidents
     pNoeud noeud = malloc(sizeof(NoeudAccident));
     if (noeud == NULL) {
         exit(1);
     }
     noeud->cle = cle;
-    noeud->vehicules = NULL;
+    noeud->vehicules = NULL; //Future chaine vehicule
     noeud->gauche = NULL;
     noeud->droite = NULL;
     noeud->equilibre = 0;
@@ -142,7 +142,7 @@ pNoeud creer_noeud_accident(unsigned long long cle) { // definition de l'AVL noe
 
 // Cherche la clé dans l'arbre ; si elle n'existe pas, crée le nœud et rééquilibre en remontant.
 // *h vaut 1 si la hauteur du sous-arbre a augmenté après l'insertion, 0 sinon.
-// *noeud_cible récupère l'adresse du nœud de l'accident pour lui accrocher véhicules/victimes. 
+// *noeud_cible récupère l'adresse du nœud de l'accident pour lui accrocher les chaines véhicules et victimes. 
 pNoeud inserer_ou_recuperer_noeud(pNoeud n, unsigned long long cle, int *h, pNoeud *noeud_cible) {
     if (n == NULL) {
         *noeud_cible = creer_noeud_accident(cle);
@@ -173,7 +173,7 @@ pNoeud inserer_ou_recuperer_noeud(pNoeud n, unsigned long long cle, int *h, pNoe
             }
         }
     } else {
-        // L'accident existe déjà dans l'arbre : on récupère juste son adresse sans créer de doublon 
+        // L'accident existe déjà dans l'arbre, on récupère juste son adresse sans créer de doublon 
         *noeud_cible = n;
         *h = 0;
     }
@@ -185,25 +185,26 @@ pNoeud ajouter_donnee_accident(pNoeud racine, unsigned long long cle, char *vehi
     pNoeud accident = NULL;
     int h = 0;
 
-    // 1. Cherche l'accident dans l'AVL ou crée son nœud s'il n'existe pas encore
+    // Cherche l'accident dans l'AVL ou crée son nœud s'il n'existe pas encore
     racine = inserer_ou_recuperer_noeud(racine, cle, &h, &accident);
 
-    // 2. Parcourt les véhicules déjà associés à cet accident
+    // Parcourt les véhicules déjà associés à cet accident
     Vehicule *veh_courant = accident->vehicules;
     while (veh_courant != NULL && strcmp(veh_courant->vehicule_id, vehicule_id) != 0) {
         veh_courant = veh_courant->suivant;
     }
 
-    // 3. Crée le véhicule s'il est nouveau, ou corrige son motif s'il valait 0 (ex: passager lu avant le conducteur)
+    // Crée le véhicule s'il est nouveau
     if (veh_courant == NULL) {
         veh_courant = creer_vehicule(vehicule_id, motif_trajet);
         veh_courant->suivant = accident->vehicules;
         accident->vehicules = veh_courant;
-    } else if (veh_courant->motif_trajet <= 0 && motif_trajet > 0) {
+    } 
+    else if (veh_courant->motif_trajet <= 0 && motif_trajet > 0) {
         veh_courant->motif_trajet = motif_trajet;
     }
 
-    // 4. Ajoute la victime en tête de la liste chaînée du véhicule
+    // Ajoute la victime en tête de la liste chaînée du véhicule
     Victime *nouvelle_victime = creer_victime(type_usager, genre, age, gravite);
     nouvelle_victime->suivant = veh_courant->victimes;
     veh_courant->victimes = nouvelle_victime;
@@ -215,7 +216,7 @@ pNoeud ajouter_donnee_accident(pNoeud racine, unsigned long long cle, char *vehi
 //RECHERCHE ET LIBÉRATION MÉMOIRE
 
 // Descend dans l'arbre binaire de recherche jusqu'à trouver la clé ou atteindre NULL 
-pNoeud rechercher_accident(pNoeud n, unsigned long long cle) {
+pNoeud rechercher_accident(pNoeud n, unsigned long long cle) {  // Simple fonction de compararaison de la clé
     while (n != NULL && n->cle != cle) {
         if (cle < n->cle) {
             n = n->gauche;
@@ -243,7 +244,7 @@ void liberer_vehicules(Vehicule *tete) { // liberation chaine vehicule
     }
 }
 
-void liberer_avl(pNoeud racine) { // liberation AVL (parcours postfixe : gauche, droite, puis racine)
+void liberer_avl(pNoeud racine) { // liberation AVL (parcours postfixe gauche, droite, puis racine)
     if (racine == NULL) {
         return;
     }
@@ -256,18 +257,18 @@ void liberer_avl(pNoeud racine) { // liberation AVL (parcours postfixe : gauche,
 
 //OUTILS DE DÉCOUPAGE CSV ET CONSTRUCTION DE CLÉ
  
-int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) { // pour delimitter chaque colonne et donc accidents, + pour fonction age et year
-    int nb = 0;
-    colonnes[nb++] = ligne; // La 1re colonne commence tout au début de la ligne
+int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes) { // pour delimitter chaque colonne graçe aux ';' + pour fonction age et year
+    int nb = 0;  //Nombre de colonne extraites
+    colonnes[nb++] = ligne; // La 1re colonne commence tout au début de la ligne (colonnes[] = contenu de la colonne)
 
-    for (int i = 0; ligne[i] != '\0'; i++) {
-        if (ligne[i] == '\n' || ligne[i] == '\r') {
-            ligne[i] = '\0'; // Supprime le retour à la ligne à la fin
+    for (int i = 0; ligne[i] != '\0'; i++) {           //Parcours caractère par caractère 
+        if (ligne[i] == '\n' || ligne[i] == '\r') {    //Suppression du retour à la ligne
+            ligne[i] = '\0';                           // Supprime le retour à la ligne à la fin( nettoie la derniere colonne)
             break;
         }
-        if (ligne[i] == ';' && nb < max_colonnes) {
-            ligne[i] = '\0';                 // Coupe la chaîne à l'endroit du ';'
-            colonnes[nb++] = &ligne[i + 1];  // La colonne suivante démarre juste après
+        if (ligne[i] == ';' && nb < max_colonnes) {    //Decoupage de la ligne sans depasser de la ligne( nb< maxcolonne) 
+            ligne[i] = '\0';                           // Coupe la chaîne à l'endroit du ';'
+            colonnes[nb++] = &ligne[i + 1];            // La colonne suivante démarre juste après
         }
     }
     return nb;
