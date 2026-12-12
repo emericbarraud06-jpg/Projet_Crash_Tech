@@ -295,7 +295,7 @@ void afficher_morts_par_age(pAge tete, int age_recherche) {
         printf("\nAucun deces enregistre a l'age de %d ans.\n", age_recherche);
         return;
     }
-
+    // Calcul des proportions en pourcentage
     float pct_cond_pass = ((float)morts_cond_pass / (float)total_morts) * 100.0f;
     float pct_pietons = ((float)m->morts_pietons / (float)total_morts) * 100.0f;
 
@@ -322,6 +322,7 @@ void lancer_age_data(char *nom_fichier) {
         printf("5. Pourcentage de morts par age (Conducteur/Passager vs Pieton)\n");
         printf("0. Quitter le programme\n");
         printf("Votre choix : ");
+        // Vérification de la saisie utilisateur et vidage du buffer en cas d'erreur
         if (scanf("%d", &choix) != 1) {
             while (getchar() != '\n');
             choix = -1;
