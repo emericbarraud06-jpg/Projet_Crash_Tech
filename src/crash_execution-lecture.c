@@ -3,26 +3,26 @@
 #include <stdlib.h>
 #include <string.h>
 
-//(A savoir : on fait du %s en lecture et pas du %d car certaine colonnes des fichiers sont vides et le %d ne peut pas les lire contrairement au %s)
+//(A savoir : on fait du %s en lecture et pas du %d car certaine colonnes des fichiers peuvent etre vides et le %d ne peut pas les lire contrairement au %s)
 
 //TRADUCTION DES CODES NUMÉRIQUES DU CSV EN TEXTE LISIBLE
 
-const char *libelle_motif_trajet(int motif) {  //Fonction lecture du motif du trajet
-    switch (motif) {
+const char *libelle_motif_trajet(int motif) {  //Fonction lecture du motif du trajet (colonne 8) on utilise const parce que les données vont pas changées (constante)
+    switch (motif) {  // Compare ce qui est lue avec 1-2-3-4-5 et renvoie l'action correspondante
         case 1:  return "Domicile - travail";
         case 2:  return "Domicile - école";
         case 3:  return "Courses";
         case 4:  return "Déplacement professionnel";
         case 5:  return "Loisirs";
         default:
-            if (motif >= 6) {       //Normalement on a que 5 possibilité (1 à 5)
+            if (motif >= 6) {       // Pour le motif 9 (autres)
                 return "Autres";
             }
-            return "Non renseigné";
+            return "Non renseigné";  // Si case vide
     }
 }
 
-const char *libelle_type_usager(int type) { //Fonction lecture du type d'usager
+const char *libelle_type_usager(int type) { //Fonction lecture du type d'usager 5eme colonne ou colonnes[4]
     switch (type) {
         case 1:  return "Conducteur";
         case 2:  return "Passager";
@@ -31,7 +31,7 @@ const char *libelle_type_usager(int type) { //Fonction lecture du type d'usager
     }
 }
 
-const char *libelle_genre(int genre) { //Fonction lecture du genre (1=homme et 2=femme)
+const char *libelle_genre(int genre) { //Fonction lecture du genre (1=homme et 2=femme) colonne 7
     switch (genre) {
         case 1:  return "Masculin";
         case 2:  return "Féminin";
@@ -39,7 +39,7 @@ const char *libelle_genre(int genre) { //Fonction lecture du genre (1=homme et 2
     }
 }
 
-const char *libelle_gravite(int gravite) { //Fonction lecture de la gravité des blessures
+const char *libelle_gravite(int gravite) { //Fonction lecture de la gravité des blessures colonne 6
     switch (gravite) {
         case 1:  return "Indemne";
         case 2:  return "Tué";
@@ -71,7 +71,7 @@ void afficher_accident(pNoeud accident) {
         
         while (vic != NULL) {                                     //boucle interne parcourt les victimes de ce vehicule
             printf("  - Victime %d (%s) : ", num_victime++, libelle_type_usager(vic->type_usager));
-            if (vic->age == AGE) {
+            if (vic->age == AGE) {  // AGE defini dans le .h commme égale à 255 (si il n'y a pas d'age)
                 printf("Âge inconnu");
             } 
             else {
@@ -92,14 +92,14 @@ int texte_vers_int(char *str) { // pour passer de caractere a chiffre (gère aus
 
     //détéction du signe
     if (str[i] == '-') { 
-        signe = -1;
+        signe = -1;  //Sera utilisé pour le return ( on renvoie le resultat *-1 pour avoir quelque chose de négatif)
         i++;
     } else if (str[i] == '+') {
         i++;
     }
 
     //lecture et construction du nombre 
-    while (str[i] >= '0' && str[i] <= '9') {
+    while (str[i] >= '0' && str[i] <= '9') { // On avance caractere par caractere
         resultat = resultat * 10 + (str[i] - '0'); //on utilise la charte ascii
         i++;
     }
@@ -107,14 +107,16 @@ int texte_vers_int(char *str) { // pour passer de caractere a chiffre (gère aus
     return signe * resultat;
 }
 
-pNoeud charger_avl_csv( char *chemin_fichier) {
-    FILE *fichier = fopen(chemin_fichier, "r");
+pNoeud charger_avl_csv( char *chemin_fichier) {  //Lecture du fichier CSV et constructuion de l'AVL
+    
+    FILE *fichier = fopen(chemin_fichier, "r");   // Ouverture du fichier en lecture
+    
     if (fichier == NULL) {
         printf("Erreur d'ouverture du fichier CSV");
         exit(EXIT_FAILURE);
     }
 
-    char ligne[512];
+    char ligne[512];   // Tampon de la ligne pour stocker temporairement les infos (512 choisi car large)
     // Lecture et vérification de la première ligne (en-tête)
     if (fgets(ligne, sizeof(ligne), fichier) == NULL) {
         fprintf(stderr, "Erreur : le fichier CSV est vide.\n");
@@ -126,7 +128,7 @@ pNoeud charger_avl_csv( char *chemin_fichier) {
     char *colonnes[9];
     int numero_ligne = 1;
 
-    while (fgets(ligne, sizeof(ligne), fichier) != NULL) { // tant qu'il y a des lignes ca continue
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) { // tant que les lignes lues ne sont pas null ça continue
         numero_ligne++;
 
         // Ignore les éventuelles lignes vides
@@ -135,7 +137,7 @@ pNoeud charger_avl_csv( char *chemin_fichier) {
         }
 
         // Découpe la ligne en 9 morceaux grâce aux points-virgules
-        if (decouper_colonnes(ligne, colonnes, 9) < 9) {
+        if (decouper_colonnes(ligne, colonnes, 9) < 9) {   // Si il n'y a pas suffisament de colonnes, on arrete et on passe a la ligne d'apres
             fprintf(stderr, "Erreur : format invalide à la ligne %d.\n", numero_ligne); // stderr = sortie d'erreur sur le terminal
             liberer_avl(racine);
             fclose(fichier);
@@ -148,16 +150,16 @@ pNoeud charger_avl_csv( char *chemin_fichier) {
         // Calcul de l'âge au moment de l'accident
         int annee_accident = texte_vers_int(colonnes[0]);
         int annee_naissance = texte_vers_int(colonnes[7]);
-        int age = AGE;
+        int age = AGE;  // Pour l'instant age =255 et ne sera remplacé que si date coherente
 
-        if (colonnes[7][0] != '\0' && annee_naissance > 1880 && annee_naissance <= annee_accident) {
+        if (colonnes[7][0] != '\0' && annee_naissance > 1880 && annee_naissance <= annee_accident) {  // Verification de la plausibilité des infos 
             int diff = annee_accident - annee_naissance;
             if (diff < AGE) {
-                age = diff;
+                age = diff; // Age mis à jour
             }
         }
 
-        // Insertion de l'accident, du véhicule et de la victime dans l'AVL
+        // Insertion de l'accident, du véhicule et de la victime de la ligne dans l'AVL
         racine = ajouter_donnee_accident(racine, cle, colonnes[2],                  // vehicle_id
                                                       texte_vers_int(colonnes[8]),  // raison
                                                       texte_vers_int(colonnes[4]),  // utilisateur
@@ -176,10 +178,10 @@ pNoeud charger_avl_csv( char *chemin_fichier) {
 
 void executer_mode_crash_data( char *chemin_fichier) {
     printf("Chargement des données d'accidents dans l'AVL...\n");
-    pNoeud racine = charger_avl_csv(chemin_fichier);
+    pNoeud racine = charger_avl_csv(chemin_fichier);  // Pour lire et charger tout le CSV
     printf("Chargement terminé.\n");
 
-    char saisie_annee[32];  // On prend large pour etre sur de ne pas dépasser
+    char saisie_annee[32];  // On prend large pour etre sur de ne pas dépasser (tampon)
     char saisie_id[32];
 
     while (1) {     //Fait le programme en continue car 1 est toujours vrai
@@ -191,7 +193,7 @@ void executer_mode_crash_data( char *chemin_fichier) {
             break;
         }
 
-        // On convertit en nombre et on vérifie que c'est bien entre 2005 et 2024 
+        // On convertit en int et on vérifie que c'est bien entre 2005 et 2024 
         int annee = texte_vers_int(saisie_annee);
         while (annee < 2005 || annee > 2024) {
             printf("Annee invalide ! Veuillez entrer une annee entre 2005 et 2024 (ou 0 pour quitter) : ");
@@ -200,7 +202,7 @@ void executer_mode_crash_data( char *chemin_fichier) {
             if (strcmp(saisie_annee, "0") == 0) {
                 break; // Permet de quitter
             }
-            annee = texte_vers_int(saisie_annee); 
+            annee = texte_vers_int(saisie_annee); // On redemande à la saisir
         }
 
         // Si l'utilisateur a tapé 0 dans le petit while, on sort aussi du grand while
@@ -222,9 +224,9 @@ void executer_mode_crash_data( char *chemin_fichier) {
 
 // BONUS PLACE_DU_MORT
 
-void executer_mode_place_du_mort(char *chemin_fichier) {
+void executer_mode_place_du_mort(char *chemin_fichier) { // On place la fonction dans le crash_data pour pouvoir directement utilisé certaines fonctions déja presentes
     
-    FILE *fichier = fopen(chemin_fichier, "r");
+    FILE *fichier = fopen(chemin_fichier, "r"); // On ouvre en lecture seule
     if (fichier == NULL) {
         printf("Erreur d'ouverture du fichier CSV");
         return;
@@ -242,11 +244,11 @@ void executer_mode_place_du_mort(char *chemin_fichier) {
     unsigned long decedes_place_avant = 0;
     char *colonnes[9];
 
-    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {            //parcourt le reste du fichier CSV ligne par ligne jusqu'à la fin (NULL) afin de compter tous les décès et d'isoler ceux survenus à la place passager avant
+    while (fgets(ligne, sizeof(ligne), fichier) != NULL) {            //va lire le reste du fichier CSV ligne par ligne jusqu'à la fin (NULL) afin de compter tous les décès et d'isoler ceux survenus à la place passager avant
         if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
-            continue;                                                       //l'instruction continue interrompt immédiatement le tour de boucle en cours et passe directement à l'itération suivante si ligne nulle
+            continue;                                                       //l'instruction 'continue' interrompt immédiatement le tour de boucle en cours et passe directement à l'itération suivante si ligne nulle
         }
-        if (decouper_colonnes(ligne, colonnes, 9) < 6) {   //decoupe les lignes et verifie qu'on a bien 5 colonnes
+        if (decouper_colonnes(ligne, colonnes, 9) < 6) {   //decoupe les lignes et verifie qu'on a bien les 5 premieres colonnes
             continue;
         }
 
@@ -255,7 +257,7 @@ void executer_mode_place_du_mort(char *chemin_fichier) {
         int gravite = texte_vers_int(colonnes[5]);      // severity : 2 correspond à une victime décédée (« Tué »)
 
         if (gravite == 2) {
-            total_decedes++;
+            total_decedes++;  //Pour savoir combien de personnes décédées de maniere generale (et faire le pourcentage)
             if (place == 2 && type_usager == 2) { // si les 2 conds sont validé le count augmente
                 decedes_place_avant++;
             }
