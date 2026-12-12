@@ -102,16 +102,16 @@ pAge charger_donnees_age(char *nom_fichier) {
             continue;
         }
 
-        if (decouper_colonnes(ligne, colonnes, 9) < 8) { //Fonction a trouver dans le crash data pour verifier le bon nombre de colonne
-            continue;
+        if (decouper_colonnes(ligne, colonnes, 9) < 8) { //Fonction du crash_data pour découper les colonnes aux ';' et recup les infos des colonnes dans colonnes[] 
+            continue;  // Si moins des 8 colonnees necessaires on arrete de lire cette ligne et on passe à celle d'apres car corrompue
         }
 
         // Si l'année ou l'année de naissance est vide, impossible de calculer l'âge
-        if (colonnes[0][0] == '\0' || colonnes[7][0] == '\0') {
+        if (colonnes[0][0] == '\0' || colonnes[7][0] == '\0') { // colonnes[colonne][premier caractere de cette colonne], donc si vide alors on peut pas avoir l'age
             continue;
         }
 
-        //fonction aussi dans le crash data pour tout passer en int( on les lit de base en char pour que meme quand il n'y est rien dans la colonne ca fonctionne(demander à emeric)
+        //fonction aussi dans le crash data pour passer les infos en char de colonnes en int 
         int annee = texte_vers_int(colonnes[0]); 
         int type_usager = texte_vers_int(colonnes[4]);
         int gravite = texte_vers_int(colonnes[5]);
