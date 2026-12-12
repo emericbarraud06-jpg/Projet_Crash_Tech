@@ -10,7 +10,8 @@ pAge creer_maillon(int age) {
         printf("Erreur : allocation memoire impossible.\n");
         exit(1);
     }
-
+    
+//Initialisation de l'âge et mise à zéro de tous les compteurs
     nouveau->age = age;
     nouveau->nb_conducteurs = 0;
     nouveau->nb_passagers = 0;
