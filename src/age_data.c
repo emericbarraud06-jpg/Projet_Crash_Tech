@@ -5,6 +5,7 @@
 
 // Crée un maillon vide pour un âge donné
 pAge creer_maillon(int age) {
+    // Allocation dynamique d'un nouveau maillon en mémoire
     pAge nouveau = (pAge)malloc(sizeof(MaillonAge));
     if (nouveau == NULL) {
         printf("Erreur : allocation memoire impossible.\n");
