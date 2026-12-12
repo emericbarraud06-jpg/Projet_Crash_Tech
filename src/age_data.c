@@ -156,6 +156,8 @@ pAge charger_donnees_age(char *nom_fichier) {
     return tete;
 }
 // Récupère le nombre de personnes d'un maillon selon les filtres choisis
+//  filtre_genre : 0 = tous, 1 = hommes, 2 = femmes
+//  filtre_usager : 0 = tous, 1 = conducteurs, 2 = passagers, 3 = piétons
 int obtenir_compte_filtre(pAge m, int filtre_genre, int filtre_usager) {
     if (filtre_genre == 0) {
         if (filtre_usager == 0) return m->nb_conducteurs + m->nb_passagers + m->nb_pietons;
@@ -178,6 +180,7 @@ int obtenir_compte_filtre(pAge m, int filtre_genre, int filtre_usager) {
 
 // Affiche la pyramide des âges en pourcentages
 void afficher_pyramide(pAge tete, int filtre_genre, int filtre_usager) {
+    // 1er parcours : calcul du nombre total de victimes correspondant aux filtres
     int total_personnes = 0;
     pAge courant = tete;
 
@@ -195,6 +198,7 @@ void afficher_pyramide(pAge tete, int filtre_genre, int filtre_usager) {
     printf("Age | Pourcentage | Graphique\n");
     printf("----+-------------+----------------------------------------\n");
 
+    // 2e parcours : affichage ligne par ligne du pourcentage et de la barre
     courant = tete;
     while (courant != NULL) {
         int nb = obtenir_compte_filtre(courant, filtre_genre, filtre_usager);
@@ -216,6 +220,7 @@ void afficher_pyramide(pAge tete, int filtre_genre, int filtre_usager) {
 
 // BONUS : Affiche la pyramide des âges regroupée par tranches d'âge
 void afficher_par_tranches(pAge tete, int filtre_genre, int filtre_usager) {
+    //  Calcul du total global pour le calcul des pourcentages
      int total_personnes = 0;
      pAge courant = tete;
      while (courant != NULL) {
@@ -226,6 +231,8 @@ void afficher_par_tranches(pAge tete, int filtre_genre, int filtre_usager) {
          printf("\nAucune personne trouvee pour ces criteres.\n");
          return;
     }
+
+    // Tableau des effectifs cumulés pour chacune des 5 tranches d'âge
      int tranches[5] = {0, 0, 0, 0, 0};
      char *noms_tranches[5] = {
          "0 - 17 ans (Mineurs)      ",
@@ -234,6 +241,7 @@ void afficher_par_tranches(pAge tete, int filtre_genre, int filtre_usager) {
          "45 - 64 ans (Seniors)     ",
          "65 ans et + (Aines)       "
     };
+// Répartition des effectifs de chaque maillon dans sa tranche correspondante
 courant = tete;
      while (courant != NULL) {
          int nb = obtenir_compte_filtre(courant, filtre_genre, filtre_usager);
@@ -260,6 +268,7 @@ printf("\n--- REPARTITION PAR TRANCHES D'AGE (Total : %d personnes) ---\n", tota
          float pourcentage = ((float)tranches[i] / (float)total_personnes) * 100.0;
          printf("%s |   %5.2f %%   | ", noms_tranches[i], pourcentage);
 
+         //BONUS : Affiche le pourcentage de décès (conducteurs/passagers vs piétons) pour un âge donné
          int nb_diese = (int)(pourcentage / 2);
          for (int j = 0; j < nb_diese; j++) {
              printf("#");
@@ -280,6 +289,7 @@ void liberer_liste(pAge tete) {
     }
 }
 
+//BONUS : Affiche le pourcentage de décès (conducteurs/passagers vs piétons) pour un âge donné
 void afficher_morts_par_age(pAge tete, int age_recherche) {
     pAge m = trouver_maillon(tete, age_recherche);
 
@@ -287,7 +297,7 @@ void afficher_morts_par_age(pAge tete, int age_recherche) {
         printf("\nAucune donnee trouvee pour l'age %d ans.\n", age_recherche);
         return;
     }
-
+    //  Regroupement des personnes décédées à bord d'un véhicule (conducteurs + passagers)
     int morts_cond_pass = m->morts_conducteurs + m->morts_passagers;
     int total_morts = morts_cond_pass + m->morts_pietons;
 
