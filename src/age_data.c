@@ -71,11 +71,11 @@ pAge trouver_maillon(pAge tete, int age) {
     pAge courant = tete;
     while (courant != NULL) {
         if (courant->age == age) {
-            return courant;
+            return courant; // Maillon trouvé, on renvoie son adresse
         }
         courant = courant->suivant;
     }
-    return NULL;
+    return NULL; // L'âge n'est pas présent dans la liste
 }
 
 // Lit le fichier CSV et construit la liste chaînée
