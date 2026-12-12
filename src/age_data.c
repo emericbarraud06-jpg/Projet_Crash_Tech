@@ -99,6 +99,7 @@ pAge charger_donnees_age(char *nom_fichier) {
     char *colonnes[9]; // Tableau de pointeurs vers les 9 colonnes d'une ligne CSV
 
     while (fgets(ligne, sizeof(ligne), fichier) != NULL) {
+        // Ignorer les lignes vides éventuelles
         if (ligne[0] == '\n' || ligne[0] == '\r' || ligne[0] == '\0') {
             continue;
         }
@@ -119,6 +120,7 @@ pAge charger_donnees_age(char *nom_fichier) {
         int genre = texte_vers_int(colonnes[6]);
         int annee_naissance = texte_vers_int(colonnes[7]);
 
+        // Calcul de l'âge et filtrage des valeurs aberrantes
         int age = annee - annee_naissance;
         if (age < 0 || age > 120 || annee_naissance < 1900) {
             continue;
@@ -130,10 +132,12 @@ pAge charger_donnees_age(char *nom_fichier) {
         // 2. On récupère ce maillon pour incrémenter ses compteurs
         pAge maillon = trouver_maillon(tete, age);
 
+        // Comptage croisé par genre (1: Homme, 2: Femme) et type d'usager
         if (type_usager == 1) maillon->nb_conducteurs++;
         else if (type_usager == 2) maillon->nb_passagers++;
         else if (type_usager == 3) maillon->nb_pietons++;
-
+        
+        //  Comptage croisé par genre (1: Homme, 2: Femme) et type d'usager
         if (genre == 1) {
             if (type_usager == 1) maillon->nb_hommes_conducteurs++;
             else if (type_usager == 2) maillon->nb_hommes_passagers++;
