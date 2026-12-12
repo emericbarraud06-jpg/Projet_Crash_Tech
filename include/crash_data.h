@@ -25,13 +25,9 @@ typedef struct NoeudAccident {
 
 // Fonctions de crash_data.c utilisées dans crash_execution-lecture.c 
 pNoeud ajouter_donnee_accident(pNoeud racine, unsigned long long cle, char *vehicule_id, int motif_trajet, int type_usager, int genre, int age, int gravite);
-
 pNoeud rechercher_accident(pNoeud n, unsigned long long cle);
-
 void liberer_avl(pNoeud racine);
-
 int decouper_colonnes(char *ligne, char *colonnes[], int max_colonnes);
-
 unsigned long long construire_cle(char *annee_str, char *collision_id_str);
 
 //point d'appel pour age data et year data (les deux l'appelle)
@@ -39,5 +35,4 @@ int texte_vers_int(char *str);
 
 // Point d'entrée appelé par main.c 
 void executer_mode_crash_data(char *chemin_fichier);
-
 void executer_mode_place_du_mort(char *chemin_fichier);
