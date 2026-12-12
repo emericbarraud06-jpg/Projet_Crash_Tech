@@ -334,7 +334,7 @@ void lancer_age_data(char *nom_fichier) {
             do {
                 printf("Quel type d'usager ? (1: Conducteur, 2: Passager, 3: Pieton) : ");
                 if (scanf("%d", &filtre_usager) != 1) {
-                    scanf("%*s");
+                    scanf("%*s");//  Ignore le mot invalide saisi pour éviter une boucle infinie
                     filtre_usager = -1;
                 }
             } while (filtre_usager != 1 && filtre_usager != 2 && filtre_usager != 3);
@@ -344,7 +344,7 @@ void lancer_age_data(char *nom_fichier) {
             do {
                 printf("Quel genre ? (1: Homme, 2: Femme) : ");
                 if (scanf("%d", &filtre_genre) != 1) {
-                    scanf("%*s");
+                    scanf("%*s"); // Ignore le mot invalide saisi
                     filtre_genre = -1;
                 }
             } while (filtre_genre != 1 && filtre_genre != 2);
